@@ -886,7 +886,7 @@ describe('Phase 6 — QR Scanning & Digital Stamp Engine', () => {
 
     // Export omits QR sessions and token hashes completely
     const exported = JSON.parse(exportLocalDbAsJson());
-    assert.equal(exported.schema_version, 'sulitngani-local-v7');
+    assert.equal(exported.schema_version, 'sulitngani-local-v8');
     assert.equal('qr_sessions' in exported, false);
     assert.ok(Array.isArray(exported.stamp_ledger_transactions));
     assert.equal(exported.stamp_ledger_transactions.length, 2);

@@ -213,9 +213,14 @@ export async function validateRewardClaimSession(params: {
     );
   }
 
-  if (rawInput.startsWith('snq_')) {
+  if (rawInput.toLowerCase().startsWith('snq_')) {
     throw new Error(
       'This is a Digital Stamp QR code, not a Reward Claim QR code. Switch scanner mode to "Issue Digital Stamp".'
+    );
+  }
+  if (rawInput.toLowerCase().startsWith('snc_')) {
+    throw new Error(
+      'This is a Digital Coupon QR code, not a Reward Claim QR code. Switch scanner mode to "Redeem Digital Coupon".'
     );
   }
 

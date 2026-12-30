@@ -1136,10 +1136,27 @@ export function exportLocalDbAsJson(): string {
     loyaltyRewards = [];
     rewardRedemptions = [];
   }
+  let promoExport: Record<string, unknown> | null = null;
+  try {
+    const rawPromo = localStorage.getItem('sulitngani_promo_engine_v1');
+    if (rawPromo) {
+      const parsed = JSON.parse(rawPromo) as Record<string, unknown>;
+      // Never export coupon claim_sessions or raw/hashed secrets
+      promoExport = {
+        promotions: Array.isArray(parsed.promotions) ? parsed.promotions : [],
+        customer_coupons: Array.isArray(parsed.coupons) ? parsed.coupons : [],
+        coupon_redemption_ledger: Array.isArray(parsed.redemptions) ? parsed.redemptions : [],
+        referral_campaigns: Array.isArray(parsed.referral_campaigns) ? parsed.referral_campaigns : [],
+        referral_transactions: Array.isArray(parsed.referrals) ? parsed.referrals : [],
+      };
+    }
+  } catch {
+    promoExport = null;
+  }
   // Strip password hashes and salts from backup exports
   const safeExport = {
     exported_at: new Date().toISOString(),
-    schema_version: 'sulitngani-local-v7',
+    schema_version: 'sulitngani-local-v8',
     profiles: db.profiles,
     user_roles: db.user_roles,
     businesses: db.businesses,
@@ -1159,6 +1176,7 @@ export function exportLocalDbAsJson(): string {
     stamp_ledger_transactions: stampTransactions,
     loyalty_rewards: loyaltyRewards,
     reward_redemption_ledger: rewardRedemptions,
+    promotion_extensions: promoExport,
   };
   return JSON.stringify(safeExport, null, 2);
 }
@@ -1176,5 +1194,6 @@ export function resetLocalDb(): void {
   localStorage.removeItem('sulitngani_customer_deletion_requests_v1');
   localStorage.removeItem('sulitngani_stamp_engine_v1');
   localStorage.removeItem('sulitngani_reward_engine_v1');
+  localStorage.removeItem('sulitngani_promo_engine_v1');
   window.dispatchEvent(new CustomEvent(DB_EVENT));
 }

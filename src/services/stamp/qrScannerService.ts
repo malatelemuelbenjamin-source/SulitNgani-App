@@ -52,6 +52,11 @@ export async function validateCustomerQrSession(params: {
       'This is a Reward Claim QR code, not a Digital Stamp QR code. Switch scanner mode to "Redeem Customer Reward".'
     );
   }
+  if (rawInput.toLowerCase().startsWith('snc_')) {
+    throw new Error(
+      'This is a Digital Coupon QR code, not a Digital Stamp QR code. Switch scanner mode to "Redeem Digital Coupon".'
+    );
+  }
 
   if (getStampDataMode() === 'supabase') {
     const client = requireSupabase();

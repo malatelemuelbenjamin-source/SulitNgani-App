@@ -10,8 +10,11 @@ import {
   Mail,
   QrCode,
   RotateCcw,
+  Share2,
   ShieldCheck,
   Store,
+  Tag,
+  Ticket,
   UserCheck,
   Users,
 } from 'lucide-react';
@@ -40,7 +43,10 @@ import {
   getOnboardingDraft,
 } from '@/src/services/businessStore';
 import { fetchBusinessRedemptionMetrics } from '@/src/services/reward/rewardHistoryService';
+import { fetchBusinessPromotionMetrics } from '@/src/services/promotion/promotionService';
+import { formatPhp } from '@/src/services/promotion/discountCalculator';
 import type { BusinessRedemptionMetrics } from '@/src/types/reward';
+import type { BusinessPromotionMetrics } from '@/src/types/promotion';
 
 export function BusinessDashboardPage() {
   const { user, business, error } = useAuth();
@@ -49,6 +55,7 @@ export function BusinessDashboardPage() {
   const adminStore = useAdminStore();
   const bStore = useBusinessStore();
   const [redemptionMetrics, setRedemptionMetrics] = useState<BusinessRedemptionMetrics | null>(null);
+  const [promoMetrics, setPromoMetrics] = useState<BusinessPromotionMetrics | null>(null);
 
   useDocumentMeta({
     title: 'Business Dashboard | SulitNgani',
@@ -59,6 +66,7 @@ export function BusinessDashboardPage() {
   useEffect(() => {
     if (!user?.id || !business?.id) {
       setRedemptionMetrics(null);
+      setPromoMetrics(null);
       return;
     }
     void fetchBusinessRedemptionMetrics({
@@ -68,6 +76,14 @@ export function BusinessDashboardPage() {
     })
       .then(setRedemptionMetrics)
       .catch(() => setRedemptionMetrics(null));
+
+    void fetchBusinessPromotionMetrics({
+      actorId: user.id,
+      businessId: business.id,
+      branchId: selectedBranch?.id,
+    })
+      .then(setPromoMetrics)
+      .catch(() => setPromoMetrics(null));
   }, [user?.id, business?.id, selectedBranch?.id, db]);
 
   const verification = business
@@ -352,7 +368,7 @@ export function BusinessDashboardPage() {
                   </Link>
                 </div>
               </div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
                   {
                     label: 'Available Rewards',
@@ -363,6 +379,12 @@ export function BusinessDashboardPage() {
                   {
                     label: 'Redeemed Today',
                     value: redemptionMetrics?.redemptions_today ?? 0,
+                    icon: CheckCircle2,
+                    tone: 'text-[#087F5B] dark:text-[#34D399]',
+                  },
+                  {
+                    label: 'This Month',
+                    value: redemptionMetrics?.redemptions_this_month ?? 0,
                     icon: CheckCircle2,
                     tone: 'text-[#087F5B] dark:text-[#34D399]',
                   },
@@ -390,6 +412,94 @@ export function BusinessDashboardPage() {
                         <StatIcon className="w-3.5 h-3.5" aria-hidden="true" />
                       </div>
                       <p className={`text-2xl font-bold tabular-nums ${stat.tone}`}>{stat.value}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              {redemptionMetrics && redemptionMetrics.branch_totals.length > 0 && (
+                <div className="pt-2 border-t border-[#EEF2EF] dark:border-[#1E312A] space-y-2">
+                  <p className="text-xs font-semibold text-[#64748B] dark:text-[#94ABA0]">
+                    Branch-Level Totals
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {redemptionMetrics.branch_totals.map((bt) => (
+                      <div
+                        key={bt.branch_id}
+                        className="rounded-[10px] border border-[#E2E8E4] dark:border-[#233830] bg-[#F7F9F7] dark:bg-[#0F1C18] px-3 py-1.5 text-xs flex items-center gap-2"
+                      >
+                        <span className="font-semibold text-[#14251F] dark:text-[#EDF4F0]">
+                          {bt.branch_name}
+                        </span>
+                        <span className="tabular-nums font-bold text-[#087F5B] dark:text-[#34D399]">
+                          {bt.redeemed_count} redeemed
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </Card>
+
+            {/* Phase 8: Promotions, Coupons & Referrals Summary */}
+            <Card className="p-5 sm:p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <CardTitle>Promotions &amp; Coupons</CardTitle>
+                  <CardDescription>
+                    Live promotional campaign performance and referral tracking
+                  </CardDescription>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link to="/business/coupons/redeem">
+                    <Button variant="primary" size="sm" leftIcon={<Ticket className="w-4 h-4" />}>
+                      Redeem Coupon
+                    </Button>
+                  </Link>
+                  <Link to="/business/promotions">
+                    <Button variant="outline" size="sm" leftIcon={<Tag className="w-4 h-4" />}>
+                      Manage Promotions
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  {
+                    label: 'Active Promotions',
+                    value: String(promoMetrics?.active_promotions ?? 0),
+                    icon: Tag,
+                    tone: 'text-[#087F5B] dark:text-[#34D399]',
+                  },
+                  {
+                    label: 'Coupons Claimed',
+                    value: String(promoMetrics?.total_coupons_claimed ?? 0),
+                    icon: Ticket,
+                    tone: 'text-[#B45309] dark:text-[#FBBF24]',
+                  },
+                  {
+                    label: 'Discounts Recorded',
+                    value: formatPhp(promoMetrics?.total_discounts_recorded ?? 0),
+                    icon: CheckCircle2,
+                    tone: 'text-[#14251F] dark:text-[#EDF4F0]',
+                  },
+                  {
+                    label: 'Referral Rewards',
+                    value: String(promoMetrics?.referral_rewards_issued ?? 0),
+                    icon: Share2,
+                    tone: 'text-[#087F5B] dark:text-[#34D399]',
+                  },
+                ].map((stat) => {
+                  const StatIcon = stat.icon;
+                  return (
+                    <div
+                      key={stat.label}
+                      className="rounded-[14px] border border-[#E2E8E4] dark:border-[#233830] bg-[#F7F9F7] dark:bg-[#0F1C18] p-4 space-y-1"
+                    >
+                      <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-[#94ABA0]">
+                        <span>{stat.label}</span>
+                        <StatIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                      </div>
+                      <p className={`text-xl font-bold tabular-nums ${stat.tone}`}>{stat.value}</p>
                     </div>
                   );
                 })}

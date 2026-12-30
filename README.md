@@ -1,4 +1,4 @@
-# SulitNgani — Phase 1 through Phase 7
+# SulitNgani — Phase 1 through Phase 10
 
 **"Ang Bawat Bili, May Reward!"**  
 Digital Loyalty Cards for Local Businesses — starting across the six municipalities of Marinduque, Philippines.
@@ -60,6 +60,27 @@ Digital Loyalty Cards for Local Businesses — starting across the six municipal
 - Dual-mode Business Redemption Scanner (`/business/rewards/redeem`), real-metrics Redemptions Dashboard (`/business/rewards/redemptions`), and immutable receipt view with authorized compensating reversals (`/business/rewards/redemptions/:id`)
 - Granular `rewards.*` RBAC permissions, incremental Supabase migration (`20261230000008_phase7_reward_redemption.sql`), and 20-scenario automated test suite (`tests/phase7_reward_redemption.test.ts`)
 
+### Phase 8: Digital Coupons, Promotions, Discount Campaigns & Referral System
+- Promotional campaign management (`/business/promotions`, `/create`, `/:id`, `/:id/edit`, `/:id/usage`) with 8 promotion types, 6-step wizard, KPI dashboard, lifecycle transitions, and immutable published version snapshots
+- Customer promotions discovery (`/customer/promotions`, `/:id`) with municipality (incl. Boac, Gasan, Buenavista, Mogpog, Santa Cruz, Torrijos), category, type, availability, and expiring-soon filters
+- Digital Coupon Wallet (`/customer/coupons`, `/:id`, `/:id/claim`, `/:id/history`) and Business Coupon Ledger (`/business/coupons`, `/redemptions`, `/redemptions/:id`) with locked claim-time snapshots and authorized compensating reversals
+- 3-mode Counter Scanner (`/business/coupons/redeem`) with strict 3-way QR token separation (`snq_` Stamp / `snr_` Reward / `snc_` Coupon) and SHA-256 hash-only 60s claim sessions
+- Non-cash Referral System (`/customer/referrals`, `/customer/referrals/history`, `/business/referrals`, `/business/referrals/:id`) blocking self/duplicate/circular referrals and issuing configured rewards atomically once
+- 12 granular `promotions.*`, `coupons.*`, and `referrals.*` RBAC permissions, incremental Supabase migration (`20261230000009_phase8_promotions_referrals.sql`), and 32-scenario automated test suite (`tests/phase8_promotions_referrals.test.ts`)
+
+### Phase 9: Business Analytics, Customer Insights, Performance Reporting & Business Intelligence
+- Centralized read-only analytics service layer (`src/services/analytics/`) computing verified metrics strictly from Phase 1–8 records with `Asia/Manila` (`UTC+8`) inclusive/exclusive boundaries, integer-centavo currency math, and zero fabricated data
+- 7 Business Analytics views (`/business/analytics/overview`, `/customers`, `/loyalty`, `/promotions`, `/referrals`, `/branches`, `/reports`) including 10 Executive KPIs with previous-period comparisons, monthly cohort retention (incomplete periods flagged), 5-stage wallet card conversion funnel, claim-cohort promotion conversion, single-metric branch ranking, and **Recorded Discount Value** disclaimers
+- 10-report Reports & Export Center with live preview, clean browser Print / Save PDF layout, RBAC-gated (`analytics.export`) formula-safe UTF-8 BOM CSV exports, and export activity audit logging
+- Upgraded Super Admin Platform Analytics (`/admin/analytics`, `/businesses`, `/engagement`, `/locations`) without Phase 10 billing/revenue analytics
+- 8 granular `analytics.*` RBAC permissions (export NOT auto-granted to ordinary staff), incremental Supabase migration (`20261230000010_phase9_business_analytics.sql`), and 30-scenario automated test suite (`tests/phase9_business_analytics.test.ts`)
+
+### Phase 10: SaaS Subscription, Business Membership, Billing & Monetization
+- Business Subscription Portal (`/business/subscription`, `/plans`, `/checkout`, `/payment`, `/history`, `/manage`) with configurable plan cards, one-time free trial activation, live resource usage bars, manual payment submission with private proof upload, printable payment confirmation records (NOT official BIR tax invoices), and downgrade compatibility checks
+- Super Admin Billing & Monetization console (`/admin/billing`, `/plans`, `/plans/create`, `/plans/:id`, `/plans/:id/edit`, `/subscriptions`, `/payments`, `/payments/:id`, `/reports`) with immutable plan version snapshots, explicit optional template seeding (zero fake paid subscriptions), atomic idempotent payment approval, mandatory rejection reasons, authorized trial extensions, rollout policy toggle (`grandfathered_advisory` vs `enforce_all`), and formula-safe CSV ledger export
+- Real monetization metrics distinguishing **Recorded Collections** (approved only), **Monthly Recurring Value (MRR)**, and **Pending Verification** amounts; zero fabricated revenue
+- Immutable append-only billing audit ledger, deduplicated in-app notifications (11 triggers), 8 `billing.*` permissions (no staff billing access by default), incremental Supabase migration (`20261230000011_phase10_subscription_billing.sql`), and 30-scenario automated test suite (`tests/phase10_subscription_billing.test.ts`)
+
 ## Quick Start
 
 ```bash
@@ -67,7 +88,7 @@ npm install
 npm run dev
 ```
 
-To migrate to hosted Supabase later, copy `.env.example` to `.env.local`, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, and apply the migrations in `supabase/migrations/` in numerical order (`000001` through `000008`).
+To migrate to hosted Supabase later, copy `.env.example` to `.env.local`, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, and apply the migrations in `supabase/migrations/` in numerical order (`000001` through `000011`).
 
 ## Documentation
 
@@ -95,6 +116,22 @@ To migrate to hosted Supabase later, copy `.env.example` to `.env.local`, add `V
 - [Phase 7 Business Redemption Guide](docs/PHASE_7_BUSINESS_REDEMPTION.md)
 - [Phase 7 Database Setup](docs/PHASE_7_DATABASE_SETUP.md)
 - [Phase 7 Verification Report](docs/PHASE_7_VERIFICATION_REPORT.md)
+- [Phase 8 Promotions & Discount Campaigns](docs/PHASE_8_PROMOTIONS.md)
+- [Phase 8 Coupon Engine](docs/PHASE_8_COUPON_ENGINE.md)
+- [Phase 8 Referral System](docs/PHASE_8_REFERRAL_SYSTEM.md)
+- [Phase 8 Database Setup](docs/PHASE_8_DATABASE_SETUP.md)
+- [Phase 8 Verification Report](docs/PHASE_8_VERIFICATION_REPORT.md)
+- [Phase 9 Business Analytics Guide](docs/PHASE_9_BUSINESS_ANALYTICS.md)
+- [Phase 9 Customer Insights](docs/PHASE_9_CUSTOMER_INSIGHTS.md)
+- [Phase 9 Loyalty, Promotion & Referral Analytics](docs/PHASE_9_LOYALTY_ANALYTICS.md)
+- [Phase 9 Reports, Exports & Database Setup](docs/PHASE_9_REPORTS_AND_EXPORTS.md)
+- [Phase 9 Verification Report](docs/PHASE_9_VERIFICATION_REPORT.md)
+- [Phase 10 Subscription System](docs/PHASE_10_SUBSCRIPTION_SYSTEM.md)
+- [Phase 10 Plan Management](docs/PHASE_10_PLAN_MANAGEMENT.md)
+- [Phase 10 Payment Verification](docs/PHASE_10_PAYMENT_VERIFICATION.md)
+- [Phase 10 Entitlements & Rollout](docs/PHASE_10_ENTITLEMENTS.md)
+- [Phase 10 Database Setup](docs/PHASE_10_DATABASE_SETUP.md)
+- [Phase 10 Verification Report](docs/PHASE_10_VERIFICATION_REPORT.md)
 - [Business Approval Workflow](docs/BUSINESS_APPROVAL_WORKFLOW.md)
 - [Manual Subscription Management](docs/SUBSCRIPTION_MANAGEMENT.md)
 - [Business Onboarding Guide](docs/BUSINESS_ONBOARDING.md)

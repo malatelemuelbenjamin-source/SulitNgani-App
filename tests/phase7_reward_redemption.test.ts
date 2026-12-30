@@ -885,7 +885,7 @@ describe('Phase 7 — Reward Redemption & Card Completion Engine (20 Scenarios)'
 
     const rawJson = exportLocalDbAsJson();
     const exported = JSON.parse(rawJson);
-    assert.equal(exported.schema_version, 'sulitngani-local-v7');
+    assert.equal(exported.schema_version, 'sulitngani-local-v8');
     assert.equal('claim_sessions' in exported, false);
     assert.equal(rawJson.includes(claim.claim_token), false);
     assert.equal(rawJson.includes(claim.manual_code), false);

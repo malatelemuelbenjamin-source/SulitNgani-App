@@ -1,0 +1,1363 @@
+PROJECT: SULITNGANI
+
+PHASE 9:
+BUSINESS ANALYTICS, CUSTOMER INSIGHTS,
+PERFORMANCE REPORTING & BUSINESS INTELLIGENCE
+
+Tagline: Ang Bawat Bili, May Reward!
+
+Act as a Senior Full-Stack Developer,
+Business Intelligence Architect,
+Data Analyst, Database Engineer,
+UI/UX Designer and QA Engineer.
+
+Implement Phase 9 directly into the existing
+SulitNgani application.
+
+==================================================
+1. EXISTING PROJECT FOUNDATION
+==================================================
+
+Technology stack:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Supabase Auth
+- Supabase PostgreSQL
+- Supabase Storage
+- PWA
+- Vercel
+- GitHub
+
+Existing completed phases:
+
+Phase 1: Foundation and Authentication
+Phase 2: Super Admin Dashboard
+Phase 3: Business, Branch and Staff Management
+Phase 4: Digital Loyalty Card Designer
+Phase 5: Customer Accounts and Loyalty Wallet
+Phase 6: QR Scanning and Digital Stamp Engine
+Phase 7: Reward Redemption and Card Completion
+Phase 8: Coupons, Promotions and Referrals
+
+Phase 8 verification:
+- Production build: PASS
+- TypeScript: PASS
+- Automated tests: 77/77 PASS
+- Local development mode: PASS
+- Hosted Supabase verification: PENDING
+- Physical mobile camera testing: PENDING
+
+IMPORTANT:
+
+Inspect the existing project before implementation.
+
+Preserve all working Phase 1–8 functionality.
+
+Do not create a new application.
+Do not rewrite previous migrations.
+Do not replace the existing architecture.
+Do not fabricate business statistics.
+Do not claim unverified functionality is tested.
+
+==================================================
+2. PHASE 9 OBJECTIVES
+==================================================
+
+Build a comprehensive Business Analytics
+and Reporting Dashboard.
+
+Business owners must be able to understand:
+
+1. How many customers participate.
+2. How many customers return.
+3. How many digital stamps are issued.
+4. How many loyalty cards are completed.
+5. How many rewards are redeemed.
+6. Which promotions perform best.
+7. Which coupons are most popular.
+8. Which branches perform best.
+9. How referrals convert.
+10. How customer engagement changes.
+11. How business performance changes over time.
+12. How much recorded discount value is given.
+
+All analytics must be derived from
+actual recorded application transactions.
+
+Do not generate fake analytics.
+
+==================================================
+3. BUSINESS ANALYTICS DASHBOARD
+==================================================
+
+Create routes:
+
+/business/analytics
+/business/analytics/overview
+/business/analytics/customers
+/business/analytics/loyalty
+/business/analytics/promotions
+/business/analytics/referrals
+/business/analytics/branches
+/business/analytics/reports
+
+Add a new sidebar section:
+
+Business Analytics
+
+- Overview
+- Customer Insights
+- Loyalty Performance
+- Promotions & Coupons
+- Referral Performance
+- Branch Comparison
+- Reports & Export
+
+Follow existing route conventions.
+
+Dashboard must be responsive on:
+
+- Android phones
+- iPhones
+- Tablets
+- Desktop browsers
+- PWA installations
+
+==================================================
+4. EXECUTIVE OVERVIEW
+==================================================
+
+Create premium KPI cards displaying:
+
+- Total Registered Customers
+- Active Customers
+- Returning Customers
+- Digital Stamps Issued
+- Completed Loyalty Cards
+- Rewards Redeemed
+- Coupons Claimed
+- Coupons Redeemed
+- Successful Referrals
+- Recorded Discount Value
+
+Each KPI card must include:
+
+- Metric name
+- Actual value
+- Selected date range
+- Previous-period comparison
+- Percentage change when calculable
+- Appropriate icon
+- Loading state
+- Empty state
+- Error state
+
+Example layout:
+
+BUSINESS OVERVIEW
+
+Total Customers
+Active Customers
+Stamps Issued
+Rewards Redeemed
+
+Coupon Claims
+Coupon Redemptions
+Successful Referrals
+Recorded Discounts
+
+IMPORTANT:
+
+Do not hardcode numerical values.
+
+If no data exists, display zero
+or an appropriate empty state.
+
+If previous period is zero,
+display "No previous baseline"
+instead of an infinite percentage.
+
+==================================================
+5. DATE RANGE FILTER
+==================================================
+
+Create a shared analytics date filter.
+
+Support:
+
+- Today
+- Yesterday
+- Last 7 Days
+- Last 30 Days
+- This Month
+- Last Month
+- This Quarter
+- This Year
+- Custom Date Range
+
+Use Asia/Manila timezone for
+business-facing date calculations.
+
+Store timestamps consistently in UTC.
+
+Custom date range must validate:
+
+- Start date exists.
+- End date exists.
+- Start date is not after end date.
+- Range is within supported limits.
+
+All dashboard metrics must respect
+the selected date range.
+
+Provide comparison with the
+immediately preceding equivalent period.
+
+Use consistent inclusive/exclusive
+date boundaries to prevent double counting.
+
+==================================================
+6. SHARED ANALYTICS FILTERS
+==================================================
+
+Add reusable filters:
+
+- Date range
+- Business branch
+- Loyalty campaign
+- Promotion
+- Reward type
+- Coupon type
+
+Only display filters relevant
+to the current report.
+
+Include:
+
+- Apply Filters
+- Reset Filters
+- Active filter indicators
+
+Business owners may view
+authorized branches.
+
+Staff may view only branches
+they are explicitly assigned to.
+
+Never trust business_id or branch_id
+from frontend filters without
+server-side authorization.
+
+==================================================
+7. CUSTOMER ANALYTICS
+==================================================
+
+Create Customer Insights dashboard.
+
+Metrics:
+
+- Unique customers
+- New customers
+- Returning customers
+- Active customers
+- Customer engagement rate
+- Average qualifying transactions
+- Customers with active loyalty cards
+- Customers with completed cards
+- Customers with redeemed rewards
+
+Define each metric clearly.
+
+New customer:
+First qualifying interaction with
+the business during the selected period.
+
+Returning customer:
+Customer with a qualifying interaction
+during the period and an earlier
+qualifying interaction with the business.
+
+Active customer:
+Unique customer with at least one
+qualifying transaction during the period.
+
+Do not count repeated transactions
+as separate unique customers.
+
+Exclude reversed transactions
+where appropriate.
+
+Document the qualifying event types.
+
+==================================================
+8. CUSTOMER RETENTION ANALYTICS
+==================================================
+
+Create a retention dashboard.
+
+Include:
+
+- First-time customers
+- Returning customers
+- Repeat customer rate
+- Customer retention rate
+- Average return interval
+- Customer activity trends
+
+Use a documented cohort methodology.
+
+Example:
+
+Monthly cohort:
+Customers whose first qualifying
+business interaction occurred
+during a particular month.
+
+Retention:
+Percentage of that cohort returning
+during a subsequent observation period.
+
+Do not report incomplete observation
+periods as final retention results.
+
+Handle customers with insufficient
+historical data honestly.
+
+Add a cohort retention table
+or heatmap using real data.
+
+Do not expose unnecessary personal
+customer information in analytics.
+
+==================================================
+9. LOYALTY CARD PERFORMANCE
+==================================================
+
+Create Loyalty Performance dashboard.
+
+Metrics:
+
+- Published loyalty campaigns
+- Active enrollments
+- Stamps issued
+- Stamps reversed
+- Net valid stamps
+- Completed loyalty cards
+- Rewards available
+- Rewards redeemed
+- Reward reversals
+- Repeat loyalty cycles
+
+Charts:
+
+- Daily stamp activity
+- Weekly stamp activity
+- Monthly stamp activity
+- Loyalty card completion trend
+- Reward redemption trend
+- Campaign performance comparison
+
+Calculate net stamps using
+the immutable stamp ledger.
+
+Do not count reversed stamps
+as valid earned stamps.
+
+Preserve historical campaign versions.
+
+==================================================
+10. LOYALTY CONVERSION FUNNEL
+==================================================
+
+Create a loyalty conversion funnel.
+
+Stages:
+
+1. Customer Enrolled
+2. First Stamp Earned
+3. Halfway to Reward
+4. Loyalty Card Completed
+5. Reward Redeemed
+
+Use unique enrollments
+or unique customers consistently.
+
+Clearly label the chosen unit.
+
+Calculate conversion rates using
+a consistent cohort and observation window.
+
+Do not divide unrelated event totals.
+
+Show:
+
+- Stage count
+- Conversion percentage
+- Drop-off percentage
+
+Handle zero denominators.
+
+Provide explanatory tooltips.
+
+==================================================
+11. PROMOTION ANALYTICS
+==================================================
+
+Create Promotions & Coupons Analytics.
+
+Metrics:
+
+- Published promotions
+- Active promotions
+- Coupons claimed
+- Coupons redeemed
+- Coupons expired
+- Coupons cancelled
+- Coupon redemption reversals
+- Net valid coupon redemptions
+- Recorded discount value
+
+Calculate:
+
+Coupon redemption rate =
+Unique valid redeemed coupons
+divided by unique claimed coupons
+in the selected claim cohort.
+
+Clearly distinguish:
+
+- Claims during selected period
+- Redemptions during selected period
+- Conversion of a claim cohort
+
+Do not mix incompatible date ranges.
+
+Display:
+
+- Top promotions by claims
+- Top promotions by redemptions
+- Top promotions by conversion
+- Promotions with low engagement
+- Discount value by promotion
+- Promotion activity over time
+
+Use real transaction records.
+
+==================================================
+12. DISCOUNT VALUE ANALYTICS
+==================================================
+
+Create recorded discount reporting.
+
+Display:
+
+- Gross recorded discount value
+- Reversed discount value
+- Net recorded discount value
+- Average recorded discount
+- Discount value by branch
+- Discount value by promotion
+- Discount value by date
+
+Use PHP currency formatting.
+
+Example:
+₱1,250.00
+
+IMPORTANT:
+
+SulitNgani does not process
+purchase payments in Phase 9.
+
+Do not label recorded purchase amounts
+as verified sales revenue.
+
+Do not claim profit, actual revenue,
+or financial return on investment
+without verified financial data.
+
+Use labels such as:
+
+"Recorded Purchase Amount"
+
+"Recorded Discount Value"
+
+"Net Recorded Discount Value"
+
+Exclude or compensate reversed
+transactions correctly.
+
+==================================================
+13. REFERRAL PERFORMANCE
+==================================================
+
+Create Referral Analytics dashboard.
+
+Metrics:
+
+- Referral links generated
+- Recorded referrals
+- Pending referrals
+- Qualified referrals
+- Rewarded referrals
+- Expired referrals
+- Rejected referrals
+- Referral rewards issued
+
+Calculate:
+
+Referral qualification rate =
+Qualified referrals divided by
+eligible recorded referrals.
+
+Referral reward rate =
+Rewarded referrals divided by
+qualified referrals.
+
+Use consistent referral cohorts.
+
+Show:
+
+- Referral activity over time
+- Qualification funnel
+- Referral campaign comparison
+- Reward issuance summary
+
+Do not invent link click statistics
+if click tracking does not exist.
+
+Do not expose referral information
+across unrelated businesses.
+
+==================================================
+14. BRANCH COMPARISON
+==================================================
+
+Create Branch Performance dashboard.
+
+Support comparison of
+authorized business branches.
+
+Metrics per branch:
+
+- Unique customers
+- Active customers
+- Stamps issued
+- Net valid stamps
+- Rewards redeemed
+- Coupons redeemed
+- Recorded discount value
+- Qualified referrals
+
+Include:
+
+- Branch comparison table
+- Branch activity chart
+- Branch performance ranking
+- Date range filter
+- Metric selector
+
+Rank branches using
+the selected metric only.
+
+Do not create an arbitrary
+overall business performance score.
+
+For customers visiting multiple branches,
+document that branch unique counts
+may not sum to business unique customers.
+
+==================================================
+15. MUNICIPALITY ANALYTICS
+==================================================
+
+Support geographic reporting
+using actual registered branch locations.
+
+Initial municipalities:
+
+- Boac
+- Gasan
+- Buenavista
+- Mogpog
+- Santa Cruz
+- Torrijos
+
+Metrics:
+
+- Active business branches
+- Participating customers
+- Stamp activity
+- Reward redemptions
+- Coupon redemptions
+- Referral activity
+
+Business owners may see
+only their own business data.
+
+Super admin may access
+platform-wide aggregated metrics
+according to existing permissions.
+
+Do not expose private business data
+to competing businesses.
+
+Keep architecture ready for
+additional Philippine municipalities,
+cities, provinces and regions.
+
+Do not hardcode Marinduque
+as the only supported location.
+
+==================================================
+16. ANALYTICS CHART COMPONENTS
+==================================================
+
+Create reusable chart components.
+
+Suggested components:
+
+- AnalyticsKpiCard
+- AnalyticsDateFilter
+- AnalyticsFilterBar
+- AnalyticsLineChart
+- AnalyticsBarChart
+- AnalyticsDonutChart
+- AnalyticsFunnel
+- AnalyticsDataTable
+- AnalyticsEmptyState
+- AnalyticsExportButton
+- AnalyticsComparisonBadge
+
+Use an existing chart library
+if already installed.
+
+Otherwise choose a lightweight
+React-compatible chart library.
+
+Charts must support:
+
+- Responsive resizing
+- Accessible labels
+- Tooltips
+- Date formatting
+- Empty datasets
+- Loading states
+- Error states
+- Mobile readability
+- Keyboard accessibility where applicable
+
+Do not display charts
+with fabricated sample data.
+
+==================================================
+17. BUSINESS REPORT GENERATOR
+==================================================
+
+Create a Reports Center.
+
+Supported reports:
+
+1. Business Overview Report
+2. Customer Activity Report
+3. Customer Retention Report
+4. Loyalty Stamp Report
+5. Reward Redemption Report
+6. Promotion Performance Report
+7. Coupon Redemption Report
+8. Referral Performance Report
+9. Branch Comparison Report
+10. Recorded Discount Report
+
+Report configuration:
+
+- Report type
+- Start date
+- End date
+- Authorized branch
+- Campaign filter when applicable
+
+Buttons:
+
+- Generate Report
+- Preview Report
+- Export CSV
+- Print Report
+
+Use actual report data.
+
+Report header:
+
+SulitNgani
+Business Name
+Report Title
+Selected Date Range
+Generated Date and Time
+Authorized Branch
+
+Use Asia/Manila display timestamps.
+
+Do not fabricate business logos
+or report data.
+
+==================================================
+18. CSV EXPORT
+==================================================
+
+Implement CSV export
+for authorized report users.
+
+Requirements:
+
+- Correct column headers
+- Proper CSV escaping
+- UTF-8 compatibility
+- Philippine peso formatting
+- Consistent date formatting
+- Meaningful file names
+- Respect selected filters
+- Respect business permissions
+- Respect branch permissions
+- Prevent spreadsheet formula injection
+
+Do not export unnecessary
+customer personal information.
+
+Default exports should contain
+aggregated business statistics.
+
+Do not export passwords,
+authentication tokens,
+QR tokens or secret credentials.
+
+Record report export activity
+using the existing audit system.
+
+==================================================
+19. PRINTABLE REPORTS
+==================================================
+
+Create a professional print layout.
+
+Include:
+
+- SulitNgani branding
+- Business name
+- Business logo when available
+- Report title
+- Report period
+- Summary metrics
+- Relevant tables
+- Generated timestamp
+- Report methodology notes
+
+Hide navigation and
+interactive buttons during printing.
+
+Support browser Print
+and Save as PDF.
+
+Do not claim a server-generated
+PDF export exists unless implemented.
+
+==================================================
+20. SUPER ADMIN ANALYTICS
+==================================================
+
+Extend the existing Super Admin Dashboard.
+
+Create routes:
+
+/admin/analytics
+/admin/analytics/businesses
+/admin/analytics/engagement
+/admin/analytics/locations
+
+Platform-level metrics:
+
+- Registered businesses
+- Active businesses
+- Registered branches
+- Registered customers
+- Active customers
+- Total loyalty campaigns
+- Total stamps issued
+- Total rewards redeemed
+- Total coupons claimed
+- Total coupons redeemed
+- Total qualified referrals
+
+Location breakdown:
+
+- Municipality
+- Province
+- Region
+
+Use actual platform data.
+
+Respect existing super admin roles.
+
+Do not expose private customer
+information unnecessarily.
+
+Do not implement subscription
+revenue analytics until Phase 10.
+
+==================================================
+21. ANALYTICS PERMISSIONS
+==================================================
+
+Add permissions:
+
+analytics.view
+analytics.customers
+analytics.loyalty
+analytics.promotions
+analytics.referrals
+analytics.branches
+analytics.export
+analytics.reports
+
+Integrate with existing RBAC.
+
+Business owner:
+Access own business analytics.
+
+Staff:
+Only explicitly granted analytics
+permissions and assigned branches.
+
+Customer:
+No access to business analytics.
+
+Super admin:
+Platform-level analytics according
+to existing admin permissions.
+
+Do not automatically grant
+analytics.export to ordinary staff.
+
+Enforce authorization in both
+application and hosted database.
+
+==================================================
+22. ANALYTICS DATA ARCHITECTURE
+==================================================
+
+Create a centralized analytics
+service layer.
+
+Suggested structure:
+
+src/services/analytics/
+  analyticsService.ts
+  overviewService.ts
+  customerAnalyticsService.ts
+  loyaltyAnalyticsService.ts
+  promotionAnalyticsService.ts
+  referralAnalyticsService.ts
+  branchAnalyticsService.ts
+  reportService.ts
+  exportService.ts
+
+Adapt to existing project structure.
+
+Use existing source tables:
+
+- Business records
+- Branch records
+- Customer enrollments
+- Loyalty campaign versions
+- Stamp transactions
+- Reward redemptions
+- Coupon records
+- Coupon redemption transactions
+- Referral records
+- Referral reward transactions
+
+Inspect actual schema first.
+
+Do not create duplicate
+transaction records for analytics.
+
+Analytics must be read-only
+with respect to source transactions.
+
+==================================================
+23. DATABASE PERFORMANCE
+==================================================
+
+Hosted analytics must use
+server-side aggregation where practical.
+
+Avoid downloading entire
+transaction tables to the browser.
+
+Use appropriate:
+
+- SQL aggregate functions
+- Grouped queries
+- Authorized reporting functions
+- Database indexes
+- Pagination
+- Date range filtering
+
+Prevent unnecessary repeated requests.
+
+Use bounded query ranges.
+
+Handle large datasets gracefully.
+
+Do not expose unrestricted
+database reporting views.
+
+Any reporting function must
+enforce business and branch access.
+
+Do not expose privileged credentials
+in frontend code.
+
+==================================================
+24. DATABASE MIGRATION
+==================================================
+
+Create incremental migration:
+
+supabase/migrations/
+20261230000010_phase9_business_analytics.sql
+
+Inspect existing migrations first.
+
+Include only necessary:
+
+- Analytics reporting functions
+- Aggregation queries
+- Reporting indexes
+- Authorized reporting views
+- Permission additions
+- Access restrictions
+
+Reuse existing tables.
+
+Do not modify previous migrations.
+
+Do not create duplicate ledgers.
+
+Do not bypass existing row-level
+access restrictions.
+
+Document migration order.
+
+If hosted Supabase is unavailable,
+author the migration and mark
+live execution as PENDING.
+
+==================================================
+25. ANALYTICS CALCULATION RULES
+==================================================
+
+Centralize metric definitions.
+
+Create typed metric interfaces.
+
+Every metric must define:
+
+- Metric identifier
+- Display name
+- Data source
+- Calculation formula
+- Date field used
+- Included transaction statuses
+- Reversal handling
+- Business scope
+- Branch scope
+- Unit
+- Timezone behavior
+
+Use integer centavos
+or exact decimal arithmetic
+for monetary calculations.
+
+Prevent floating-point
+currency errors.
+
+Avoid double counting.
+
+Handle deleted or archived
+campaigns using historical records.
+
+Preserve immutable snapshots.
+
+Do not rewrite historical data
+when calculating analytics.
+
+==================================================
+26. LOCAL DEVELOPMENT MODE
+==================================================
+
+Maintain existing local mode.
+
+Analytics must work using
+actual locally stored records.
+
+Display:
+
+Development Mode — Local Data
+
+Use the same metric definitions
+as hosted mode.
+
+Do not generate fake production
+customers or transactions.
+
+Test fixtures are allowed only
+inside isolated automated tests.
+
+Do not insert test fixtures
+into normal application data.
+
+If no transactions exist,
+display honest empty states.
+
+Do not silently fall back
+from hosted mode to local mode.
+
+==================================================
+27. UI/UX DESIGN SYSTEM
+==================================================
+
+Preserve SulitNgani branding.
+
+Primary:
+#087F5B
+
+Dark Green:
+#064E3B
+
+Forest:
+#052E26
+
+Mint:
+#D1FAE5
+
+Gold:
+#F5B942
+
+Background:
+#F7F9F7
+
+Text:
+#14251F
+
+Typography:
+
+Plus Jakarta Sans
+Inter
+
+Dashboard design:
+
+- Professional SaaS interface
+- Mobile-first layout
+- Responsive KPI cards
+- Clean analytics charts
+- Rounded containers
+- Consistent spacing
+- Accessible contrast
+- Clear metric definitions
+- Skeleton loading states
+- Empty states
+- Error recovery
+- Reduced-motion support
+
+Use green for positive changes
+when an increase is beneficial.
+
+Do not automatically label
+every increase as positive.
+
+Use neutral indicators
+when the interpretation is unclear.
+
+==================================================
+28. CUSTOMER PRIVACY
+==================================================
+
+Analytics must follow
+data minimization principles.
+
+Default business analytics
+should be aggregated.
+
+Do not expose:
+
+- Passwords
+- Authentication tokens
+- QR session tokens
+- Private customer credentials
+- Unnecessary contact details
+- Unrelated business records
+
+Do not expose cross-business
+customer behavior to business owners.
+
+Do not create customer
+surveillance features.
+
+Respect account deletion
+and existing retention rules.
+
+Use existing audit logging
+for sensitive report access.
+
+==================================================
+29. PERFORMANCE AND ERROR HANDLING
+==================================================
+
+Implement:
+
+- Loading indicators
+- Request cancellation where supported
+- Filter change debouncing
+- Safe short-lived caching
+- Pagination for detailed reports
+- Clear connection errors
+- Retry buttons
+- Empty data handling
+
+Cache keys must include:
+
+- Authenticated user scope
+- Business ID
+- Authorized branch scope
+- Date range
+- Report filters
+
+Clear sensitive cached data
+when the user signs out
+or changes business context.
+
+Do not display stale data
+as newly calculated results.
+
+Show last updated timestamp.
+
+==================================================
+30. AUTOMATED TESTING
+==================================================
+
+Create:
+
+tests/phase9_business_analytics.test.ts
+
+Test at minimum:
+
+1. Empty business returns zero metrics.
+2. Unique customers are counted correctly.
+3. New customers are identified correctly.
+4. Returning customers are identified correctly.
+5. Active customers are counted correctly.
+6. Reversed stamps are excluded correctly.
+7. Net stamps are calculated correctly.
+8. Completed loyalty cards are counted.
+9. Valid reward redemptions are counted.
+10. Reward reversals are handled.
+11. Coupon claims are counted.
+12. Coupon redemptions are counted.
+13. Coupon reversals are handled.
+14. Discount values are calculated correctly.
+15. Monetary rounding is consistent.
+16. Referral qualification rates are correct.
+17. Zero denominators are handled.
+18. Date filters use Asia/Manila correctly.
+19. Previous-period comparisons are correct.
+20. Business data is isolated.
+21. Branch permissions are enforced.
+22. Unauthorized exports are rejected.
+23. CSV escaping works correctly.
+24. CSV formula injection is prevented.
+25. Report filters match dashboard filters.
+26. Customer cohorts use consistent dates.
+27. Incomplete retention periods are identified.
+28. Historical snapshots remain unchanged.
+29. Local analytics match expected SQL rules.
+30. Existing Phase 1–8 features still work.
+
+Run all previous automated tests.
+
+Run:
+
+npm run build
+
+npx tsc --noEmit
+
+Run the existing test command.
+
+Do not remove failing tests.
+
+Fix legitimate implementation errors.
+
+Clearly distinguish unit tests
+from hosted integration tests.
+
+==================================================
+31. DOCUMENTATION
+==================================================
+
+Create:
+
+docs/PHASE_9_BUSINESS_ANALYTICS.md
+
+docs/PHASE_9_CUSTOMER_INSIGHTS.md
+
+docs/PHASE_9_LOYALTY_ANALYTICS.md
+
+docs/PHASE_9_REPORTS_AND_EXPORTS.md
+
+docs/PHASE_9_DATABASE_SETUP.md
+
+docs/PHASE_9_VERIFICATION_REPORT.md
+
+Update README.md.
+
+Document:
+
+- Analytics architecture
+- Metric definitions
+- Calculation formulas
+- Date range behavior
+- Customer retention methodology
+- Reversal handling
+- Branch isolation
+- Report generation
+- CSV export
+- Permissions
+- Local development mode
+- Hosted Supabase setup
+- Known limitations
+- Pending verification
+
+==================================================
+32. STRICT PHASE BOUNDARIES
+==================================================
+
+DO NOT IMPLEMENT:
+
+- Automated subscription billing
+- GCash payments
+- Maya payments
+- Credit card payments
+- Payment gateways
+- Subscription plan enforcement
+- Online marketplace checkout
+- Delivery booking
+- Nationwide business marketplace
+- AI recommendation engine
+- AI-generated business predictions
+- Automated financial forecasting
+
+These belong to future phases.
+
+Phase 9 is limited to
+actual analytics and reporting.
+
+Do not add fake production data.
+
+Do not claim live hosted verification
+unless actually executed.
+
+==================================================
+33. FINAL IMPLEMENTATION AUDIT
+==================================================
+
+Perform a complete audit.
+
+A. Executive Analytics Overview
+B. KPI Calculations
+C. Date Range Filters
+D. Customer Analytics
+E. Customer Retention
+F. Loyalty Performance
+G. Loyalty Conversion Funnel
+H. Promotion Analytics
+I. Discount Reporting
+J. Referral Analytics
+K. Branch Comparison
+L. Municipality Analytics
+M. Report Generator
+N. CSV Export
+O. Printable Reports
+P. Super Admin Analytics
+Q. Role Permissions
+R. Business Data Isolation
+S. Database Migration
+T. Local Mode Parity
+U. Mobile and Desktop UI
+V. Phase 1–8 Compatibility
+W. TypeScript Compilation
+X. Production Build
+Y. Automated Tests
+Z. Hosted Supabase Verification
+
+For each item report:
+
+PASS
+FAIL
+PENDING
+NOT APPLICABLE
+
+Provide actual evidence.
+
+Separate:
+
+- Implemented
+- Locally tested
+- Hosted tested
+- Pending manual verification
+
+If hosted credentials are unavailable:
+
+- Complete local implementation.
+- Complete automated tests.
+- Author incremental SQL migration.
+- Document hosted verification as PENDING.
+- Do not falsely report live database PASS.
+
+==================================================
+34. FINAL COMPLETION REPORT
+==================================================
+
+Return a structured report containing:
+
+1. Summary of implemented features.
+2. New files created.
+3. Existing files modified.
+4. Database migration filename.
+5. New routes.
+6. New permissions.
+7. Analytics metrics supported.
+8. Report types supported.
+9. Export functionality.
+10. Automated test results.
+11. Production build result.
+12. TypeScript check result.
+13. Local verification result.
+14. Hosted Supabase verification status.
+15. Known limitations.
+16. Remaining manual configuration.
+17. Phase 10 readiness.
+
+Include exact test counts.
+
+Report any failing or pending
+verification honestly.
+
+STOP after completing Phase 9.
+
+Do not automatically start Phase 10.
+
+Wait for explicit approval.
+
+END OF PHASE 9 MASTER PROMPT.

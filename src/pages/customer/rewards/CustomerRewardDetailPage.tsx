@@ -148,7 +148,15 @@ export function CustomerRewardDetailPage() {
                     </span>
                   </div>
                   <p className="text-xs font-semibold text-[#087F5B] dark:text-[#34D399] inline-flex items-center gap-1.5">
-                    <Store className="w-3.5 h-3.5" aria-hidden="true" />
+                    {reward.business_logo_url ? (
+                      <img
+                        src={reward.business_logo_url}
+                        alt={reward.business_name}
+                        className="w-5 h-5 rounded-md object-cover border border-[#E2E8E4] dark:border-[#233830] shrink-0"
+                      />
+                    ) : (
+                      <Store className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    )}
                     <span>{reward.business_name}</span>
                   </p>
                   <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14251F] dark:text-[#EDF4F0]">

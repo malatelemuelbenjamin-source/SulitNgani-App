@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/src/components/ui/Button';
 import { useAuth } from '@/src/contexts/AuthContext';
 import { resolveActorBusinessAccess } from '@/src/services/businessStore';
+import { isSupabaseConfigured } from '@/src/lib/supabase/client';
 import type { RewardPermissionKey } from '@/src/types/reward';
 
 export function RewardPermissionGuard({
@@ -17,7 +18,7 @@ export function RewardPermissionGuard({
   fallbackDescription?: string;
   children: React.ReactNode;
 }) {
-  const { user, business } = useAuth();
+  const { user, business, roles } = useAuth();
 
   if (!user || !business) {
     return (
@@ -28,6 +29,24 @@ export function RewardPermissionGuard({
         </h2>
         <p className="text-sm text-[#64748B] dark:text-[#94ABA0]">
           Sign in with an active business owner or authorized staff account to manage reward redemptions.
+        </p>
+      </div>
+    );
+  }
+
+  // In hosted Supabase mode, backend RPCs enforce authoritative permissions directly
+  if (isSupabaseConfigured) {
+    if (roles.includes('business_owner') || roles.includes('staff')) {
+      return <>{children}</>;
+    }
+    return (
+      <div className="rounded-[20px] border border-[#FECACA] dark:border-[#7F1D1D] bg-[#FEF2F2]/60 dark:bg-[#2A1414]/60 p-8 text-center space-y-3">
+        <ShieldAlert className="w-8 h-8 text-[#DC2626] dark:text-[#F87171] mx-auto" aria-hidden="true" />
+        <h2 className="text-lg font-bold text-[#991B1B] dark:text-[#FCA5A5]">
+          {fallbackTitle}
+        </h2>
+        <p className="text-sm text-[#7F1D1D] dark:text-[#FECACA] max-w-md mx-auto">
+          {fallbackDescription}
         </p>
       </div>
     );

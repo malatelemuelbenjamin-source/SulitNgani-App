@@ -29,6 +29,7 @@ import { useTheme } from '@/src/contexts/ThemeContext';
 import { useToast } from '@/src/contexts/ToastContext';
 import { useLocalDb } from '@/src/hooks/useLocalDb';
 import { useAdminStore } from '@/src/hooks/useAdminStore';
+import { useBillingStore } from '@/src/hooks/useBillingStore';
 import { getLatestVerificationForBusiness } from '@/src/services/adminStore';
 import { cn } from '@/src/lib/utilities/helpers';
 
@@ -60,6 +61,7 @@ export function AdminShell({ breadcrumbs, children }: AdminShellProps) {
   const { showToast } = useToast();
   const db = useLocalDb();
   const adminStore = useAdminStore();
+  const billingStore = useBillingStore();
 
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     try {
@@ -85,12 +87,16 @@ export function AdminShell({ breadcrumbs, children }: AdminShellProps) {
     return req.status === 'pending_review';
   }).length;
 
+  const pendingPaymentsCount = billingStore.payment_submissions.filter(
+    (p) => p.status === 'PENDING' || p.status === 'UNDER_REVIEW'
+  ).length;
+
   const navGroups: NavGroup[] = [
     {
       title: 'MAIN',
       items: [
         { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
-        { label: 'Analytics', to: '/admin/analytics', icon: BarChart3 },
+        { label: 'Analytics', to: '/admin/analytics', icon: BarChart3, matchPrefix: '/admin/analytics' },
       ],
     },
     {
@@ -110,8 +116,19 @@ export function AdminShell({ breadcrumbs, children }: AdminShellProps) {
     {
       title: 'MONETIZATION',
       items: [
-        { label: 'Subscription Plans', to: '/admin/plans', icon: Layers },
-        { label: 'Subscriptions', to: '/admin/subscriptions', icon: CreditCard },
+        { label: 'Billing Overview', to: '/admin/billing', icon: BarChart3 },
+        { label: 'Billing Plans', to: '/admin/billing/plans', icon: Layers, matchPrefix: '/admin/billing/plans' },
+        { label: 'Billing Subs', to: '/admin/billing/subscriptions', icon: CreditCard, matchPrefix: '/admin/billing/subscriptions' },
+        {
+          label: 'Payment Queue',
+          to: '/admin/billing/payments',
+          icon: CreditCard,
+          matchPrefix: '/admin/billing/payments',
+          count: pendingPaymentsCount,
+        },
+        { label: 'Billing Reports', to: '/admin/billing/reports', icon: History, matchPrefix: '/admin/billing/reports' },
+        { label: 'Legacy Plans', to: '/admin/plans', icon: Layers },
+        { label: 'Legacy Subs', to: '/admin/subscriptions', icon: CreditCard },
       ],
     },
     {

@@ -32,7 +32,16 @@ export type CustomerNotificationType =
   | 'reward_unlocked'
   | 'reward_redeemed'
   | 'reward_reversed'
-  | 'reward_expired';
+  | 'reward_expired'
+  | 'coupon_claimed'
+  | 'coupon_redeemed'
+  | 'coupon_expiring'
+  | 'coupon_expired'
+  | 'coupon_reversed'
+  | 'referral_recorded'
+  | 'referral_qualified'
+  | 'referral_rewarded'
+  | 'referral_expired';
 
 export interface CustomerProfile {
   id: string;

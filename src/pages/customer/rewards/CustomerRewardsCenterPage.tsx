@@ -215,8 +215,16 @@ export function CustomerRewardsCenterPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <p className="text-xs font-semibold text-[#087F5B] dark:text-[#34D399] inline-flex items-center gap-1.5">
-                        <Store className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <p className="text-xs font-semibold text-[#087F5B] dark:text-[#34D399] inline-flex items-center gap-1.5 min-w-0">
+                        {reward.business_logo_url ? (
+                          <img
+                            src={reward.business_logo_url}
+                            alt={reward.business_name}
+                            className="w-5 h-5 rounded-md object-cover border border-[#E2E8E4] dark:border-[#233830] shrink-0"
+                          />
+                        ) : (
+                          <Store className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        )}
                         <span className="truncate">{reward.business_name}</span>
                       </p>
                       <h3 className="text-base font-bold text-[#14251F] dark:text-[#EDF4F0] leading-snug">

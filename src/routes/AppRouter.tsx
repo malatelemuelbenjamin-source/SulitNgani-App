@@ -79,8 +79,33 @@ const CustomerRewardHistoryPage = lazy(() =>
   }))
 );
 const CustomerReferralsPage = lazy(() =>
-  import('@/src/pages/customer/CustomerActivityPages').then((m) => ({
+  import('@/src/pages/customer/referrals/CustomerReferralsPage').then((m) => ({
     default: m.CustomerReferralsPage,
+  }))
+);
+const CustomerPromotionsPage = lazy(() =>
+  import('@/src/pages/customer/promotions/CustomerPromotionsPage').then((m) => ({
+    default: m.CustomerPromotionsPage,
+  }))
+);
+const CustomerPromotionDetailPage = lazy(() =>
+  import('@/src/pages/customer/promotions/CustomerPromotionDetailPage').then((m) => ({
+    default: m.CustomerPromotionDetailPage,
+  }))
+);
+const CustomerCouponsPage = lazy(() =>
+  import('@/src/pages/customer/coupons/CustomerCouponsPage').then((m) => ({
+    default: m.CustomerCouponsPage,
+  }))
+);
+const CustomerCouponDetailPage = lazy(() =>
+  import('@/src/pages/customer/coupons/CustomerCouponDetailPage').then((m) => ({
+    default: m.CustomerCouponDetailPage,
+  }))
+);
+const CustomerCouponClaimPage = lazy(() =>
+  import('@/src/pages/customer/coupons/CustomerCouponClaimPage').then((m) => ({
+    default: m.CustomerCouponClaimPage,
   }))
 );
 const CustomerHistoryPage = lazy(() =>
@@ -199,14 +224,99 @@ const BusinessPromotionsPage = lazy(() =>
     default: m.BusinessPromotionsPage,
   }))
 );
-const BusinessAnalyticsPage = lazy(() =>
-  import('@/src/pages/business/BusinessInsightsPages').then((m) => ({
-    default: m.BusinessAnalyticsPage,
+const PromotionWizardPage = lazy(() =>
+  import('@/src/pages/business/promotions/PromotionWizardPage').then((m) => ({
+    default: m.PromotionWizardPage,
   }))
 );
-const BusinessSubscriptionPage = lazy(() =>
-  import('@/src/pages/business/BusinessSubscriptionPage').then((m) => ({
-    default: m.BusinessSubscriptionPage,
+const BusinessPromotionDetailPage = lazy(() =>
+  import('@/src/pages/business/promotions/BusinessPromotionDetailPage').then((m) => ({
+    default: m.BusinessPromotionDetailPage,
+  }))
+);
+const BusinessCouponsPage = lazy(() =>
+  import('@/src/pages/business/coupons/BusinessCouponsPage').then((m) => ({
+    default: m.BusinessCouponsPage,
+  }))
+);
+const BusinessCouponRedeemPage = lazy(() =>
+  import('@/src/pages/business/coupons/BusinessCouponRedeemPage').then((m) => ({
+    default: m.BusinessCouponRedeemPage,
+  }))
+);
+const BusinessCouponRedemptionsPage = lazy(() =>
+  import('@/src/pages/business/coupons/BusinessCouponRedemptionsPage').then((m) => ({
+    default: m.BusinessCouponRedemptionsPage,
+  }))
+);
+const BusinessReferralsPage = lazy(() =>
+  import('@/src/pages/business/referrals/BusinessReferralsPage').then((m) => ({
+    default: m.BusinessReferralsPage,
+  }))
+);
+const BusinessAnalyticsOverviewPage = lazy(() =>
+  import('@/src/pages/business/analytics/BusinessAnalyticsOverviewPage').then((m) => ({
+    default: m.BusinessAnalyticsOverviewPage,
+  }))
+);
+const CustomerInsightsPage = lazy(() =>
+  import('@/src/pages/business/analytics/CustomerInsightsPage').then((m) => ({
+    default: m.CustomerInsightsPage,
+  }))
+);
+const LoyaltyPerformancePage = lazy(() =>
+  import('@/src/pages/business/analytics/LoyaltyPerformancePage').then((m) => ({
+    default: m.LoyaltyPerformancePage,
+  }))
+);
+const PromotionAnalyticsPage = lazy(() =>
+  import('@/src/pages/business/analytics/PromotionAnalyticsPage').then((m) => ({
+    default: m.PromotionAnalyticsPage,
+  }))
+);
+const ReferralAnalyticsPage = lazy(() =>
+  import('@/src/pages/business/analytics/ReferralAnalyticsPage').then((m) => ({
+    default: m.ReferralAnalyticsPage,
+  }))
+);
+const BranchComparisonPage = lazy(() =>
+  import('@/src/pages/business/analytics/BranchComparisonPage').then((m) => ({
+    default: m.BranchComparisonPage,
+  }))
+);
+const BusinessReportsPage = lazy(() =>
+  import('@/src/pages/business/analytics/BusinessReportsPage').then((m) => ({
+    default: m.BusinessReportsPage,
+  }))
+);
+const BusinessSubscriptionOverviewPage = lazy(() =>
+  import('@/src/pages/business/subscription/BusinessSubscriptionOverviewPage').then((m) => ({
+    default: m.BusinessSubscriptionOverviewPage,
+  }))
+);
+const BusinessSubscriptionPlansPage = lazy(() =>
+  import('@/src/pages/business/subscription/BusinessSubscriptionPlansPage').then((m) => ({
+    default: m.BusinessSubscriptionPlansPage,
+  }))
+);
+const BusinessSubscriptionCheckoutPage = lazy(() =>
+  import('@/src/pages/business/subscription/BusinessSubscriptionCheckoutPage').then((m) => ({
+    default: m.BusinessSubscriptionCheckoutPage,
+  }))
+);
+const BusinessSubscriptionPaymentPage = lazy(() =>
+  import('@/src/pages/business/subscription/BusinessSubscriptionPaymentPage').then((m) => ({
+    default: m.BusinessSubscriptionPaymentPage,
+  }))
+);
+const BusinessSubscriptionHistoryPage = lazy(() =>
+  import('@/src/pages/business/subscription/BusinessSubscriptionHistoryPage').then((m) => ({
+    default: m.BusinessSubscriptionHistoryPage,
+  }))
+);
+const BusinessSubscriptionManagePage = lazy(() =>
+  import('@/src/pages/business/subscription/BusinessSubscriptionManagePage').then((m) => ({
+    default: m.BusinessSubscriptionManagePage,
   }))
 );
 const BusinessOnboardingPage = lazy(() =>
@@ -333,6 +443,46 @@ const AdminSubscriptionsPage = lazy(() =>
     default: m.AdminSubscriptionsPage,
   }))
 );
+const AdminBillingDashboardPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingDashboardPage').then((m) => ({
+    default: m.AdminBillingDashboardPage,
+  }))
+);
+const AdminBillingPlansPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingPlansPage').then((m) => ({
+    default: m.AdminBillingPlansPage,
+  }))
+);
+const AdminBillingPlanFormPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingPlanFormPage').then((m) => ({
+    default: m.AdminBillingPlanFormPage,
+  }))
+);
+const AdminBillingPlanDetailPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingPlanDetailPage').then((m) => ({
+    default: m.AdminBillingPlanDetailPage,
+  }))
+);
+const AdminBillingSubscriptionsPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingSubscriptionsPage').then((m) => ({
+    default: m.AdminBillingSubscriptionsPage,
+  }))
+);
+const AdminBillingPaymentsPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingPaymentsPage').then((m) => ({
+    default: m.AdminBillingPaymentsPage,
+  }))
+);
+const AdminBillingPaymentDetailPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingPaymentDetailPage').then((m) => ({
+    default: m.AdminBillingPaymentDetailPage,
+  }))
+);
+const AdminBillingReportsPage = lazy(() =>
+  import('@/src/pages/admin/billing/AdminBillingReportsPage').then((m) => ({
+    default: m.AdminBillingReportsPage,
+  }))
+);
 const AdminNotificationsPage = lazy(() =>
   import('@/src/pages/admin/AdminNotificationsPage').then((m) => ({
     default: m.AdminNotificationsPage,
@@ -445,7 +595,77 @@ export function AppRouter() {
             }
           />
           <Route
+            path="/customer/promotions"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerPromotionsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/promotions/:id"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerPromotionDetailPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/coupons"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerCouponsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/coupons/:id"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerCouponDetailPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/coupons/:id/claim"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerCouponClaimPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/coupons/:id/history"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerCouponDetailPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/customer/referrals"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['customer']}>
+                  <CustomerReferralsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/referrals/history"
             element={
               <ProtectedRoute>
                 <RoleGuard allowedRoles={['customer']}>
@@ -690,8 +910,128 @@ export function AppRouter() {
             path="/business/promotions"
             element={
               <ProtectedRoute>
-                <RoleGuard allowedRoles={['business_owner']}>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
                   <BusinessPromotionsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/promotions/create"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <PromotionWizardPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/promotions/:id"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessPromotionDetailPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/promotions/:id/edit"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <PromotionWizardPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/promotions/:id/usage"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessPromotionDetailPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/coupons"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessCouponsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/coupons/create"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <PromotionWizardPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/coupons/redeem"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessCouponRedeemPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/coupons/redemptions"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessCouponRedemptionsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/coupons/redemptions/:id"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessCouponRedemptionsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/coupons/:id"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessCouponsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/referrals"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessReferralsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/referrals/:id"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessReferralsPage />
                 </RoleGuard>
               </ProtectedRoute>
             }
@@ -700,8 +1040,78 @@ export function AppRouter() {
             path="/business/analytics"
             element={
               <ProtectedRoute>
-                <RoleGuard allowedRoles={['business_owner']}>
-                  <BusinessAnalyticsPage />
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessAnalyticsOverviewPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/overview"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessAnalyticsOverviewPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/customers"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <CustomerInsightsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/loyalty"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <LoyaltyPerformancePage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/promotions"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <PromotionAnalyticsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/referrals"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <ReferralAnalyticsPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/branches"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BranchComparisonPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/analytics/reports"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner', 'staff']}>
+                  <BusinessReportsPage />
                 </RoleGuard>
               </ProtectedRoute>
             }
@@ -711,7 +1121,57 @@ export function AppRouter() {
             element={
               <ProtectedRoute>
                 <RoleGuard allowedRoles={['business_owner']}>
-                  <BusinessSubscriptionPage />
+                  <BusinessSubscriptionOverviewPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/subscription/plans"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner']}>
+                  <BusinessSubscriptionPlansPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/subscription/checkout"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner']}>
+                  <BusinessSubscriptionCheckoutPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/subscription/payment"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner']}>
+                  <BusinessSubscriptionPaymentPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/subscription/history"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner']}>
+                  <BusinessSubscriptionHistoryPage />
+                </RoleGuard>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/business/subscription/manage"
+            element={
+              <ProtectedRoute>
+                <RoleGuard allowedRoles={['business_owner']}>
+                  <BusinessSubscriptionManagePage />
                 </RoleGuard>
               </ProtectedRoute>
             }
@@ -881,7 +1341,10 @@ export function AppRouter() {
           {/* Super Admin protected routes (Phase 2) */}
           {[
             { path: '/admin/dashboard', el: <AdminDashboardPage /> },
-            { path: '/admin/analytics', el: <AdminAnalyticsPage /> },
+            { path: '/admin/analytics', el: <AdminAnalyticsPage viewMode="overview" /> },
+            { path: '/admin/analytics/businesses', el: <AdminAnalyticsPage viewMode="businesses" /> },
+            { path: '/admin/analytics/engagement', el: <AdminAnalyticsPage viewMode="engagement" /> },
+            { path: '/admin/analytics/locations', el: <AdminAnalyticsPage viewMode="locations" /> },
             { path: '/admin/businesses', el: <AdminBusinessesPage /> },
             { path: '/admin/businesses/:id', el: <AdminBusinessDetailPage /> },
             { path: '/admin/business-verification', el: <AdminVerificationPage /> },
@@ -890,6 +1353,15 @@ export function AppRouter() {
             { path: '/admin/municipalities', el: <AdminMunicipalitiesPage /> },
             { path: '/admin/plans', el: <AdminPlansPage /> },
             { path: '/admin/subscriptions', el: <AdminSubscriptionsPage /> },
+            { path: '/admin/billing', el: <AdminBillingDashboardPage /> },
+            { path: '/admin/billing/plans', el: <AdminBillingPlansPage /> },
+            { path: '/admin/billing/plans/create', el: <AdminBillingPlanFormPage /> },
+            { path: '/admin/billing/plans/:id', el: <AdminBillingPlanDetailPage /> },
+            { path: '/admin/billing/plans/:id/edit', el: <AdminBillingPlanFormPage /> },
+            { path: '/admin/billing/subscriptions', el: <AdminBillingSubscriptionsPage /> },
+            { path: '/admin/billing/payments', el: <AdminBillingPaymentsPage /> },
+            { path: '/admin/billing/payments/:id', el: <AdminBillingPaymentDetailPage /> },
+            { path: '/admin/billing/reports', el: <AdminBillingReportsPage /> },
             { path: '/admin/notifications', el: <AdminNotificationsPage /> },
             { path: '/admin/audit-logs', el: <AdminAuditLogsPage /> },
             { path: '/admin/settings', el: <AdminSettingsPage /> },

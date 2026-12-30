@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  BarChart3,
   Bell,
   Building2,
   ChevronLeft,
   ChevronRight,
   CreditCard,
+  FileSpreadsheet,
   Gift,
   History,
   LayoutDashboard,
@@ -15,10 +17,12 @@ import {
   Moon,
   QrCode,
   Settings,
+  Share2,
   ShieldCheck,
   Store,
   Sun,
   Tag,
+  Ticket,
   UserCircle,
   Users,
   X,
@@ -140,7 +144,7 @@ export function BusinessDashboardLayout({
           items: [
             { label: 'Staff Members', to: '/business/staff', icon: Users, matchPrefix: '/business/staff' },
             { label: 'Permissions', to: '/business/permissions', icon: ShieldCheck },
-            { label: 'Subscription', to: '/business/subscription', icon: CreditCard },
+            { label: 'Subscription', to: '/business/subscription', icon: CreditCard, matchPrefix: '/business/subscription' },
           ],
         },
         {
@@ -151,8 +155,24 @@ export function BusinessDashboardLayout({
             { label: 'Stamp History', to: '/business/scanner/history', icon: History, matchPrefix: '/business/scanner/history' },
             { label: 'Redeem Rewards', to: '/business/rewards/redeem', icon: Gift, matchPrefix: '/business/rewards/redeem' },
             { label: 'Redemptions', to: '/business/rewards/redemptions', icon: History, matchPrefix: '/business/rewards/redemptions' },
+            { label: 'Promotions', to: '/business/promotions', icon: Tag, matchPrefix: '/business/promotions' },
+            { label: 'Coupons', to: '/business/coupons', icon: Ticket },
+            { label: 'Redeem Coupon', to: '/business/coupons/redeem', icon: QrCode, matchPrefix: '/business/coupons/redeem' },
+            { label: 'Coupon Ledger', to: '/business/coupons/redemptions', icon: History, matchPrefix: '/business/coupons/redemptions' },
+            { label: 'Referrals', to: '/business/referrals', icon: Share2, matchPrefix: '/business/referrals' },
             { label: 'Customers', to: '/business/customers', icon: Users, comingSoon: true },
-            { label: 'Promotions', to: '/business/promotions', icon: Tag, comingSoon: true },
+          ],
+        },
+        {
+          title: 'BUSINESS ANALYTICS',
+          items: [
+            { label: 'Overview', to: '/business/analytics/overview', icon: BarChart3 },
+            { label: 'Customer Insights', to: '/business/analytics/customers', icon: Users },
+            { label: 'Loyalty Performance', to: '/business/analytics/loyalty', icon: CreditCard },
+            { label: 'Promotions & Coupons', to: '/business/analytics/promotions', icon: Tag },
+            { label: 'Referral Performance', to: '/business/analytics/referrals', icon: Share2 },
+            { label: 'Branch Comparison', to: '/business/analytics/branches', icon: Building2 },
+            { label: 'Reports & Export', to: '/business/analytics/reports', icon: FileSpreadsheet },
           ],
         },
         {
@@ -176,6 +196,8 @@ export function BusinessDashboardLayout({
             { label: 'Stamp History', to: '/business/scanner/history', icon: History, matchPrefix: '/business/scanner/history' },
             { label: 'Redeem Rewards', to: '/business/rewards/redeem', icon: Gift, matchPrefix: '/business/rewards/redeem' },
             { label: 'Redemptions', to: '/business/rewards/redemptions', icon: History, matchPrefix: '/business/rewards/redemptions' },
+            { label: 'Redeem Coupon', to: '/business/coupons/redeem', icon: Ticket, matchPrefix: '/business/coupons/redeem' },
+            { label: 'Coupon Ledger', to: '/business/coupons/redemptions', icon: History, matchPrefix: '/business/coupons/redemptions' },
           ],
         },
         {

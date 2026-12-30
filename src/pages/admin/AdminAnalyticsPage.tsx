@@ -1,160 +1,200 @@
-import { useMemo, useState } from 'react';
-import { Download } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+  Building2,
+  CheckCircle2,
+  Database,
+  Download,
+  Gift,
+  MapPin,
+  Share2,
+  Store,
+  Tag,
+  Ticket,
+  Users,
+} from 'lucide-react';
 import { AdminShell } from '@/src/components/layout/AdminShell';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/Card';
+import { Card } from '@/src/components/ui/Card';
 import { Button } from '@/src/components/ui/Button';
 import { Select } from '@/src/components/ui/FormControls';
-import { downloadCsvFile } from '@/src/components/admin/AdminBadges';
+import { ErrorState } from '@/src/components/ui/Feedback';
+import { AnalyticsKpiCard } from '@/src/components/analytics/AnalyticsKpiCard';
+import { AnalyticsBarChart, AnalyticsDonutChart, AnalyticsLineChart } from '@/src/components/analytics/AnalyticsCharts';
+import { AnalyticsDataTable } from '@/src/components/analytics/AnalyticsDataTable';
 import { BUSINESS_CATEGORIES } from '@/src/config/constants';
-import { useLocalDb } from '@/src/hooks/useLocalDb';
 import { useAdminStore } from '@/src/hooks/useAdminStore';
+import { useLocalDb } from '@/src/hooks/useLocalDb';
 import { useDocumentMeta } from '@/src/hooks/useDocumentMeta';
+import {
+  ANALYTICS_DATE_PRESET_LABELS,
+  type AnalyticsDatePreset,
+  type SuperAdminPlatformAnalyticsData,
+} from '@/src/types/analytics';
+import { formatNumber, getAnalyticsDataMode } from '@/src/services/analytics/analyticsService';
+import { fetchSuperAdminAnalytics } from '@/src/services/analytics/branchAnalyticsService';
+import { escapeCsvField } from '@/src/services/analytics/exportService';
+import { cn } from '@/src/lib/utilities/helpers';
 
-const PALETTE = ['#087F5B', '#F5B942', '#064E3B', '#34D399', '#D97706', '#64748B', '#DC2626'];
+const ADMIN_ANALYTICS_TABS = [
+  { label: 'Platform Overview', to: '/admin/analytics' },
+  { label: 'Businesses', to: '/admin/analytics/businesses' },
+  { label: 'Engagement', to: '/admin/analytics/engagement' },
+  { label: 'Locations', to: '/admin/analytics/locations' },
+];
 
-export function AdminAnalyticsPage() {
+export type AdminAnalyticsViewMode = 'overview' | 'businesses' | 'engagement' | 'locations';
+
+export function AdminAnalyticsPage({ viewMode = 'overview' }: { viewMode?: AdminAnalyticsViewMode }) {
+  const location = useLocation();
   const db = useLocalDb();
   const adminStore = useAdminStore();
 
-  const [daysRange, setDaysRange] = useState<'7' | '30' | '90' | '365' | 'all'>('30');
+  const [datePreset, setDatePreset] = useState<AnalyticsDatePreset>('last_30_days');
   const [municipalityFilter, setMunicipalityFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [data, setData] = useState<SuperAdminPlatformAnalyticsData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [err, setErr] = useState<string | null>(null);
 
   useDocumentMeta({
-    title: 'Analytics | SulitNgani Super Admin',
-    description: 'Platform-wide real registration and activity analytics.',
+    title: 'Platform Analytics | SulitNgani Super Admin',
+    description: 'Platform-wide business, engagement, and geographic analytics without billing projections.',
     noIndex: true,
   });
 
-  const cutoffMs = useMemo(() => {
-    if (daysRange === 'all') return 0;
-    return Date.now() - Number(daysRange) * 86400000;
-  }, [daysRange]);
-
-  const filteredBusinesses = useMemo(() => {
-    return db.businesses.filter((b) => {
-      if (cutoffMs && new Date(b.created_at).getTime() < cutoffMs) return false;
-      if (municipalityFilter !== 'all' && b.municipality !== municipalityFilter) return false;
-      if (categoryFilter !== 'all' && b.category !== categoryFilter) return false;
-      if (statusFilter !== 'all' && b.status !== statusFilter) return false;
-      return true;
-    });
-  }, [db.businesses, cutoffMs, municipalityFilter, categoryFilter, statusFilter]);
-
-  const filteredBusinessIds = useMemo(() => new Set(filteredBusinesses.map((b) => b.id)), [filteredBusinesses]);
-
-  const filteredUsers = useMemo(
-    () => db.profiles.filter((p) => !cutoffMs || new Date(p.created_at).getTime() >= cutoffMs),
-    [db.profiles, cutoffMs]
-  );
-
-  const stampActivityCount = useMemo(
-    () =>
-      db.stamp_transactions.filter(
-        (t) => filteredBusinessIds.has(t.business_id) && (!cutoffMs || new Date(t.created_at).getTime() >= cutoffMs)
-      ).length,
-    [db.stamp_transactions, filteredBusinessIds, cutoffMs]
-  );
-
-  const timelineSeries = useMemo(() => {
-    const bucketMap = new Map<string, { label: string; businesses: number; users: number; stamps: number }>();
-    const addToBucket = (iso: string, key: 'businesses' | 'users' | 'stamps') => {
-      const label = new Date(iso).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
-      const existing = bucketMap.get(label) || { label, businesses: 0, users: 0, stamps: 0 };
-      existing[key] += 1;
-      bucketMap.set(label, existing);
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setErr(null);
+    void fetchSuperAdminAnalytics({
+      filters: { datePreset, granularity: 'day' },
+      municipality: municipalityFilter,
+      category: categoryFilter,
+    })
+      .then((res) => !cancelled && setData(res))
+      .catch((e) => !cancelled && setErr(e instanceof Error ? e.message : 'Could not load platform analytics.'))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
     };
-    filteredBusinesses.forEach((b) => addToBucket(b.created_at, 'businesses'));
-    filteredUsers.forEach((u) => addToBucket(u.created_at, 'users'));
-    db.stamp_transactions
-      .filter((t) => filteredBusinessIds.has(t.business_id) && (!cutoffMs || new Date(t.created_at).getTime() >= cutoffMs))
-      .forEach((t) => addToBucket(t.created_at, 'stamps'));
-    return Array.from(bucketMap.values());
-  }, [filteredBusinesses, filteredUsers, db.stamp_transactions, filteredBusinessIds, cutoffMs]);
-
-  const categoryBreakdown = useMemo(() => {
-    const map = new Map<string, number>();
-    filteredBusinesses.forEach((b) => map.set(b.category, (map.get(b.category) || 0) + 1));
-    return Array.from(map.entries())
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => b.value - a.value);
-  }, [filteredBusinesses]);
-
-  const municipalityBreakdown = useMemo(() => {
-    return adminStore.municipalities.map((m) => ({
-      name: m.name,
-      count: filteredBusinesses.filter((b) => b.municipality === m.name).length,
-    }));
-  }, [adminStore.municipalities, filteredBusinesses]);
+  }, [datePreset, municipalityFilter, categoryFilter, db]);
 
   const handleExportCsv = () => {
-    downloadCsvFile(
-      `sulitngani-analytics-${new Date().toISOString().slice(0, 10)}.csv`,
-      ['Business ID', 'Business Name', 'Category', 'Municipality', 'Province', 'Status', 'Created At'],
-      filteredBusinesses.map((b) => [
-        b.id,
-        b.business_name,
-        b.category,
-        b.municipality,
-        b.province,
-        b.status,
-        b.created_at,
-      ])
-    );
+    if (!data) return;
+    const header = [
+      'Business Name',
+      'Category',
+      'Municipality',
+      'Province',
+      'Status',
+      'Branches',
+      'Published Campaigns',
+      'Active Promotions',
+      'Net Stamps',
+      'Rewards Redeemed',
+      'Coupons Redeemed',
+      'Qualified Referrals',
+    ];
+    const lines = [
+      header.map(escapeCsvField).join(','),
+      ...data.businessRows.map((b) =>
+        [
+          b.businessName,
+          b.category,
+          b.municipality,
+          b.province,
+          b.status,
+          b.branchCount,
+          b.publishedCampaigns,
+          b.activePromotions,
+          b.netStamps,
+          b.rewardsRedeemedNet,
+          b.couponsRedeemedNet,
+          b.qualifiedReferrals,
+        ]
+          .map(escapeCsvField)
+          .join(',')
+      ),
+    ];
+    const blob = new Blob([`\uFEFF${lines.join('\r\n')}`], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sulitngani-platform-analytics-${data.dateRange.startDate}-to-${data.dateRange.endDate}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
+  const dataMode = getAnalyticsDataMode();
+
   return (
-    <AdminShell breadcrumbs={[{ label: 'Super Admin', to: '/admin/dashboard' }, { label: 'Analytics' }]}>
+    <AdminShell
+      breadcrumbs={[
+        { label: 'Super Admin', to: '/admin/dashboard' },
+        { label: 'Analytics' },
+      ]}
+    >
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E2E8E4] dark:border-[#233830]">
-          <div className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight text-[#14251F] dark:text-[#EDF4F0]">
-              Platform Analytics
-            </h1>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E2E8E4] dark:border-[#233830]">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-[#14251F] dark:text-[#EDF4F0]">
+                Platform Analytics
+              </h1>
+              {dataMode === 'local' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] bg-[#FEF3C7] dark:bg-[#3A280A] px-2 py-0.5 rounded-[6px]">
+                  <Database className="w-3 h-3" aria-hidden="true" />
+                  Development Mode — Local Data
+                </span>
+              )}
+            </div>
             <p className="text-sm text-[#64748B] dark:text-[#94ABA0]">
-              Live aggregates computed directly from real recorded accounts, businesses, and loyalty events. No revenue projections or synthetic data.
+              {data?.nonBillingNote ||
+                'Platform-wide engagement and merchant activity. Subscription billing and revenue analytics are deferred to Phase 10.'}
             </p>
           </div>
           <Button
             variant="outline"
             size="sm"
             onClick={handleExportCsv}
-            disabled={filteredBusinesses.length === 0}
+            disabled={!data || data.businessRows.length === 0}
             leftIcon={<Download className="w-4 h-4" />}
           >
-            Export Filtered CSV
+            Export Businesses CSV
           </Button>
         </div>
 
+        {/* Sub-navigation */}
+        <nav aria-label="Super Admin analytics views" className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          {ADMIN_ANALYTICS_TABS.map((tab) => {
+            const active = location.pathname === tab.to;
+            return (
+              <Link
+                key={tab.to}
+                to={tab.to}
+                className={cn(
+                  'px-3 py-1.5 rounded-[9px] text-xs font-semibold whitespace-nowrap transition-colors',
+                  active
+                    ? 'bg-[#087F5B] text-white'
+                    : 'text-[#475569] hover:text-[#14251F] hover:bg-[#E8EFEA] dark:text-[#A9BCB3] dark:hover:text-[#EDF4F0] dark:hover:bg-[#1A2D26]'
+                )}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </nav>
+
         {/* Filters */}
         <Card className="p-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Select
-              label="Date Range"
-              value={daysRange}
-              onChange={(e) => setDaysRange(e.target.value as typeof daysRange)}
-              options={[
-                { value: '7', label: 'Last 7 days' },
-                { value: '30', label: 'Last 30 days' },
-                { value: '90', label: 'Last 90 days' },
-                { value: '365', label: 'Last 12 months' },
-                { value: 'all', label: 'All time' },
-              ]}
+              label="Date Range (Asia/Manila)"
+              value={datePreset}
+              onChange={(e) => setDatePreset(e.target.value as AnalyticsDatePreset)}
+              options={(Object.keys(ANALYTICS_DATE_PRESET_LABELS) as AnalyticsDatePreset[])
+                .filter((k) => k !== 'custom')
+                .map((k) => ({ value: k, label: ANALYTICS_DATE_PRESET_LABELS[k] }))}
             />
             <Select
               label="Municipality"
@@ -174,177 +214,180 @@ export function AdminAnalyticsPage() {
                 ...BUSINESS_CATEGORIES.map((c) => ({ value: c, label: c })),
               ]}
             />
-            <Select
-              label="Business Status"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              options={[
-                { value: 'all', label: 'All Statuses' },
-                { value: 'active', label: 'Active' },
-                { value: 'pending', label: 'Pending' },
-                { value: 'suspended', label: 'Suspended' },
-              ]}
+          </div>
+        </Card>
+
+        {err && <ErrorState description={err} />}
+
+        {/* Overview & Engagement KPIs */}
+        {(viewMode === 'overview' || viewMode === 'engagement') && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <AnalyticsKpiCard
+              title="Registered Businesses"
+              value={formatNumber(data?.kpis.registeredBusinessesTotal)}
+              subtitle={`${formatNumber(data?.kpis.activeBusinessesTotal)} active · ${formatNumber(data?.kpis.totalBranches)} branches`}
+              icon={<Store className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Registered Customers"
+              value={formatNumber(data?.kpis.registeredCustomersTotal)}
+              subtitle={`${formatNumber(data?.kpis.activeCustomersInPeriod.current)} active in period`}
+              icon={<Users className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Net Stamps Issued"
+              value={formatNumber(data?.kpis.netStampsInPeriod.current)}
+              comparison={data?.kpis.netStampsInPeriod}
+              previousFormatted={formatNumber(data?.kpis.netStampsInPeriod.previous)}
+              icon={<CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Rewards Redeemed (Net)"
+              value={formatNumber(data?.kpis.rewardsRedeemedNetInPeriod.current)}
+              comparison={data?.kpis.rewardsRedeemedNetInPeriod}
+              previousFormatted={formatNumber(data?.kpis.rewardsRedeemedNetInPeriod.previous)}
+              icon={<Gift className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Published Loyalty Campaigns"
+              value={formatNumber(data?.kpis.loyaltyCampaignsPublished)}
+              icon={<Building2 className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Coupons Claimed"
+              value={formatNumber(data?.kpis.couponsClaimedInPeriod.current)}
+              comparison={data?.kpis.couponsClaimedInPeriod}
+              previousFormatted={formatNumber(data?.kpis.couponsClaimedInPeriod.previous)}
+              icon={<Ticket className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Coupons Redeemed (Net)"
+              value={formatNumber(data?.kpis.couponsRedeemedNetInPeriod.current)}
+              comparison={data?.kpis.couponsRedeemedNetInPeriod}
+              previousFormatted={formatNumber(data?.kpis.couponsRedeemedNetInPeriod.previous)}
+              icon={<Tag className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
+            />
+            <AnalyticsKpiCard
+              title="Qualified Referrals"
+              value={formatNumber(data?.kpis.qualifiedReferralsInPeriod.current)}
+              comparison={data?.kpis.qualifiedReferralsInPeriod}
+              previousFormatted={formatNumber(data?.kpis.qualifiedReferralsInPeriod.previous)}
+              icon={<Share2 className="w-4 h-4" aria-hidden="true" />}
+              loading={loading}
             />
           </div>
-        </Card>
+        )}
 
-        {/* Summary KPIs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="p-5 space-y-1">
-            <CardDescription>Filtered Businesses</CardDescription>
-            <p className="text-3xl font-bold tabular-nums text-[#14251F] dark:text-[#EDF4F0]">
-              {filteredBusinesses.length}
-            </p>
-          </Card>
-          <Card className="p-5 space-y-1">
-            <CardDescription>Users in Period</CardDescription>
-            <p className="text-3xl font-bold tabular-nums text-[#087F5B] dark:text-[#34D399]">
-              {filteredUsers.length}
-            </p>
-          </Card>
-          <Card className="p-5 space-y-1">
-            <CardDescription>Loyalty Transactions</CardDescription>
-            <p className="text-3xl font-bold tabular-nums text-[#B45309] dark:text-[#FBBF24]">
-              {stampActivityCount}
-            </p>
-          </Card>
-          <Card className="p-5 space-y-1">
-            <CardDescription>Active Subscriptions</CardDescription>
-            <p className="text-3xl font-bold tabular-nums text-[#14251F] dark:text-[#EDF4F0]">
-              {
-                adminStore.subscriptions.filter(
-                  (s) => filteredBusinessIds.has(s.business_id) && (s.status === 'active' || s.status === 'trial')
-                ).length
-              }
-            </p>
-          </Card>
-        </div>
+        {(viewMode === 'overview' || viewMode === 'engagement') && (
+          <AnalyticsLineChart
+            title="Platform Engagement Trend"
+            description={`Daily net stamps, reward redemptions, and coupon redemptions (${data?.dateRange.label || ''})`}
+            data={data?.activityTrend || []}
+            series={[
+              { dataKey: 'stamps', label: 'Net Stamps', color: '#087F5B' },
+              { dataKey: 'rewards', label: 'Rewards Redeemed', color: '#F5B942' },
+              { dataKey: 'coupons', label: 'Coupons Redeemed', color: '#064E3B', dashed: true },
+            ]}
+          />
+        )}
 
-        {/* Line chart */}
-        <Card className="space-y-4">
-          <CardHeader className="mb-0">
-            <CardTitle>Registration &amp; Activity Trend</CardTitle>
-            <CardDescription>Daily counts for filtered businesses, users, and loyalty transactions</CardDescription>
-          </CardHeader>
-          <div className="h-[280px] w-full">
-            {timelineSeries.length === 0 ? (
-              <div className="h-full flex items-center justify-center border border-dashed border-[#E2E8E4] dark:border-[#233830] rounded-[12px]">
-                <p className="text-sm text-[#64748B] dark:text-[#94ABA0] text-center px-4">
-                  No recorded activity matches the selected filters.
-                </p>
-              </div>
-            ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={timelineSeries} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8E4" strokeOpacity={0.5} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#14251F',
-                      border: 'none',
-                      borderRadius: '10px',
-                      color: '#FFFFFF',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Line type="monotone" dataKey="businesses" name="Businesses" stroke="#F5B942" strokeWidth={2.5} dot={{ r: 3 }} />
-                  <Line type="monotone" dataKey="users" name="Users" stroke="#087F5B" strokeWidth={2.5} dot={{ r: 3 }} />
-                  <Line type="monotone" dataKey="stamps" name="Loyalty Events" stroke="#064E3B" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 2 }} />
-                </LineChart>
-              </ResponsiveContainer>
-            )}
+        {(viewMode === 'overview' || viewMode === 'businesses') && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <AnalyticsDonutChart
+              title="Businesses by Category"
+              description="Merchant sector distribution matching active filters"
+              data={(data?.categoryBreakdown || []).map((c) => ({ name: c.name, value: c.count }))}
+            />
+            <AnalyticsBarChart
+              title="Businesses by Municipality"
+              description="Supports Marinduque launch and future nationwide provinces"
+              data={(data?.locationBreakdown || []).slice(0, 12).map((l) => ({
+                label: l.municipality,
+                value: l.businessCount,
+              }))}
+              dataKey="value"
+              barLabel="Businesses"
+            />
           </div>
-        </Card>
+        )}
 
-        {/* Breakdown charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="space-y-4">
-            <CardHeader className="mb-0">
-              <CardTitle>Businesses by Category</CardTitle>
-              <CardDescription>Proportional distribution across merchant sectors</CardDescription>
-            </CardHeader>
-            <div className="h-[260px] w-full">
-              {categoryBreakdown.length === 0 ? (
-                <div className="h-full flex items-center justify-center border border-dashed border-[#E2E8E4] dark:border-[#233830] rounded-[12px]">
-                  <p className="text-sm text-[#64748B] dark:text-[#94ABA0]">No category records yet.</p>
-                </div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={categoryBreakdown}
-                      dataKey="value"
-                      nameKey="name"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={58}
-                      outerRadius={92}
-                      paddingAngle={2}
-                    >
-                      {categoryBreakdown.map((_, idx) => (
-                        <Cell key={idx} fill={PALETTE[idx % PALETTE.length]} />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: '#14251F',
-                        border: 'none',
-                        borderRadius: '10px',
-                        color: '#FFFFFF',
-                        fontSize: '12px',
-                      }}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-              )}
-            </div>
-            {categoryBreakdown.length > 0 && (
-              <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-[#EEF2EF] dark:border-[#1E312A]">
-                {categoryBreakdown.map((item, idx) => (
-                  <div key={item.name} className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 truncate text-[#64748B] dark:text-[#94ABA0]">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
-                      />
-                      <span className="truncate">{item.name}</span>
-                    </span>
-                    <span className="font-semibold tabular-nums text-[#14251F] dark:text-[#EDF4F0]">
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
+        {(viewMode === 'businesses' || viewMode === 'overview') && (
+          <AnalyticsDataTable
+            title="Business Activity Directory"
+            description="No fabricated revenue figures—metrics reflect verified loyalty, reward, coupon, and referral counts"
+            columns={[
+              'Business',
+              'Category',
+              'Location',
+              'Status',
+              'Branches',
+              'Campaigns',
+              'Promos',
+              'Net Stamps',
+              'Rewards',
+              'Coupons',
+              'Qualified Refs',
+            ]}
+            rows={(data?.businessRows || []).map((b) => [
+              b.businessName,
+              b.category,
+              `${b.municipality}, ${b.province}`,
+              b.status,
+              b.branchCount,
+              b.publishedCampaigns,
+              b.activePromotions,
+              b.netStamps,
+              b.rewardsRedeemedNet,
+              b.couponsRedeemedNet,
+              b.qualifiedReferrals,
+            ])}
+            emptyMessage="No registered businesses match the selected filters."
+          />
+        )}
 
-          <Card className="space-y-4">
-            <CardHeader className="mb-0">
-              <CardTitle>Businesses by Municipality</CardTitle>
-              <CardDescription>Distribution matching active filters</CardDescription>
-            </CardHeader>
-            <div className="h-[260px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={municipalityBreakdown} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8E4" strokeOpacity={0.5} vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#14251F',
-                      border: 'none',
-                      borderRadius: '10px',
-                      color: '#FFFFFF',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Bar dataKey="count" name="Businesses" fill="#087F5B" radius={[8, 8, 0, 0]} maxBarSize={48} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </Card>
-        </div>
+        {viewMode === 'locations' && (
+          <div className="space-y-6">
+            <AnalyticsBarChart
+              title="Activity by Municipality (Net Stamps)"
+              description="Regional geographic distribution ready for nationwide expansion"
+              data={(data?.locationBreakdown || []).map((l) => ({
+                label: l.municipality,
+                value: l.netStamps,
+              }))}
+              dataKey="value"
+              barLabel="Net Stamps"
+            />
+            <AnalyticsDataTable
+              title="Geographic Performance Breakdown"
+              description="Municipality, Province, and Region aggregates"
+              columns={['Municipality', 'Province', 'Region', 'Businesses', 'Branches', 'Net Stamps', 'Rewards (Net)', 'Coupons (Net)']}
+              rows={(data?.locationBreakdown || []).map((loc) => [
+                loc.municipality,
+                loc.province,
+                loc.region,
+                loc.businessCount,
+                loc.branchCount,
+                loc.netStamps,
+                loc.rewardsRedeemedNet,
+                loc.couponsRedeemedNet,
+              ])}
+              emptyMessage="No geographic records yet."
+            />
+            <Card className="p-4 flex items-center gap-2 text-xs text-[#64748B] dark:text-[#94ABA0]">
+              <MapPin className="w-4 h-4 text-[#087F5B] shrink-0" aria-hidden="true" />
+              <span>
+                Configured Marinduque municipalities appear by default. Any business registered in another province or region automatically adds its location row.
+              </span>
+            </Card>
+          </div>
+        )}
       </div>
     </AdminShell>
   );

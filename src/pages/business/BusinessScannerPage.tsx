@@ -214,6 +214,11 @@ export function BusinessScannerPage() {
                   Development Mode — Local Data
                 </span>
               )}
+              <Link to="/business/rewards/redeem">
+                <Button variant="primary" size="sm">
+                  Redeem Reward
+                </Button>
+              </Link>
               <Link to="/business/scanner/history">
                 <Button variant="outline" size="sm" leftIcon={<History className="w-4 h-4" />}>
                   Stamp History

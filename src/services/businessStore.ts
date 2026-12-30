@@ -69,9 +69,31 @@ export const BUSINESS_PERMISSION_CATALOG: Array<{
   { key: 'rewards.history', label: 'View redemption history', description: 'Read immutable reward redemption and reversal records.', future: false },
   { key: 'rewards.reverse', label: 'Reverse reward redemptions', description: 'Record compensating reversals for erroneous redemptions with reason.', future: false },
   { key: 'redeem_rewards', label: 'Redeem rewards (legacy)', description: 'Legacy alias for Phase 7 Reward Redemption.', future: false },
-  { key: 'manage_promotions', label: 'Manage promotions', description: 'Reserved for Phase 8 Coupons, Promotions & Referrals.', future: true },
+  { key: 'manage_promotions', label: 'Manage promotions (legacy)', description: 'Legacy alias for Phase 8 Coupons, Promotions & Referrals.', future: false },
+  { key: 'promotions.view', label: 'View promotions', description: 'View business promotions, coupons, and performance metrics.', future: false },
+  { key: 'promotions.create', label: 'Create promotions', description: 'Create new draft promotional campaigns and digital coupons.', future: false },
+  { key: 'promotions.edit', label: 'Edit promotions', description: 'Edit draft promotional campaigns before publishing.', future: false },
+  { key: 'promotions.publish', label: 'Publish promotions', description: 'Publish promotional campaigns to customer discovery.', future: false },
+  { key: 'promotions.pause', label: 'Pause / resume promotions', description: 'Pause, resume, or archive active promotional campaigns.', future: false },
+  { key: 'coupons.view', label: 'View digital coupons', description: 'View issued customer coupons and inventory status.', future: false },
+  { key: 'coupons.redeem', label: 'Redeem digital coupons', description: 'Verify and redeem customer coupon QR codes at assigned branches.', future: false },
+  { key: 'coupons.reverse', label: 'Reverse coupon redemptions', description: 'Record compensating reversals for erroneous coupon redemptions.', future: false },
+  { key: 'coupons.history', label: 'View coupon redemption history', description: 'Inspect immutable coupon redemption and reversal transactions.', future: false },
+  { key: 'referrals.view', label: 'View referrals', description: 'View business referral campaigns and customer referrals.', future: false },
+  { key: 'referrals.manage', label: 'Manage referral campaigns', description: 'Configure referral campaigns, qualify, reject, or reward referrals.', future: false },
+  { key: 'referrals.history', label: 'View referral history', description: 'Inspect permanent referral transaction history.', future: false },
   { key: 'view_customer_records', label: 'View customer records', description: 'Reserved for Phase 5 Customer Loyalty Wallet.', future: false },
-  { key: 'view_analytics', label: 'View analytics', description: 'Reserved for Phase 9 Business Analytics & Reports.', future: true },
+  { key: 'view_analytics', label: 'View analytics (legacy)', description: 'Legacy alias for Phase 9 Business Analytics & Reports.', future: false },
+  { key: 'analytics.view', label: 'View analytics overview', description: 'Access executive analytics overview and summary KPIs.', future: false },
+  { key: 'analytics.customers', label: 'View customer insights', description: 'Access customer activity, repeat visits, and retention cohorts.', future: false },
+  { key: 'analytics.loyalty', label: 'View loyalty performance', description: 'Access stamp, card completion, reward, and funnel analytics.', future: false },
+  { key: 'analytics.promotions', label: 'View promotion analytics', description: 'Access coupon claim/redemption and recorded discount analytics.', future: false },
+  { key: 'analytics.referrals', label: 'View referral analytics', description: 'Access referral qualification and reward conversion analytics.', future: false },
+  { key: 'analytics.branches', label: 'View branch comparisons', description: 'Compare performance across authorized branches and municipalities.', future: false },
+  { key: 'analytics.reports', label: 'Generate analytics reports', description: 'Preview and print structured Phase 9 business reports.', future: false },
+  { key: 'analytics.export', label: 'Export analytics CSV', description: 'Download formula-safe CSV exports of analytics reports.', future: false },
+  { key: 'billing.view', label: 'View subscription & billing', description: 'View own business subscription status, limits, and billing history.', future: false },
+  { key: 'billing.manage', label: 'Manage subscription & payments', description: 'Activate trial, request plan changes, and submit manual payments.', future: false },
 ];
 
 export const DEFAULT_ROLE_PERMISSIONS: Record<BusinessStaffRole, BusinessPermissionKey[]> = {
@@ -96,10 +118,24 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<BusinessStaffRole, BusinessPermiss
     'rewards.redeem',
     'rewards.history',
     'rewards.reverse',
+    'promotions.view',
+    'coupons.view',
+    'coupons.redeem',
+    'coupons.reverse',
+    'coupons.history',
+    'referrals.view',
+    'referrals.history',
     'view_customer_records',
     'issue_stamps',
     'redeem_rewards',
     'view_analytics',
+    'analytics.view',
+    'analytics.customers',
+    'analytics.loyalty',
+    'analytics.promotions',
+    'analytics.referrals',
+    'analytics.branches',
+    'analytics.reports',
   ],
   cashier: [
     'view_business_profile',
@@ -112,6 +148,10 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<BusinessStaffRole, BusinessPermiss
     'rewards.verify',
     'rewards.redeem',
     'rewards.history',
+    'promotions.view',
+    'coupons.view',
+    'coupons.redeem',
+    'coupons.history',
     'issue_stamps',
     'redeem_rewards',
   ],
@@ -124,6 +164,9 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<BusinessStaffRole, BusinessPermiss
     'rewards.view',
     'rewards.verify',
     'rewards.redeem',
+    'promotions.view',
+    'coupons.view',
+    'coupons.redeem',
   ],
   viewer: [
     'view_business_profile',
@@ -133,8 +176,14 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<BusinessStaffRole, BusinessPermiss
     'stamps.audit.view',
     'rewards.view',
     'rewards.history',
+    'promotions.view',
+    'coupons.view',
+    'coupons.history',
+    'referrals.view',
+    'referrals.history',
     'view_activity_logs',
     'view_subscription',
+    'analytics.view',
   ],
 };
 
@@ -231,7 +280,7 @@ export function readBusinessStore(): BusinessExtStore {
   }
 }
 
-function writeBusinessStore(store: BusinessExtStore): void {
+export function writeBusinessStore(store: BusinessExtStore): void {
   try {
     localStorage.setItem(BUSINESS_EXT_STORAGE_KEY, JSON.stringify(store));
     window.dispatchEvent(new CustomEvent(DB_EVENT));
@@ -393,7 +442,7 @@ export function getActivePlanAndLimits(businessId: string): {
   };
 }
 
-function logBusinessActivity(params: {
+export function logBusinessActivity(params: {
   businessId: string;
   actorId: string;
   actorName: string;

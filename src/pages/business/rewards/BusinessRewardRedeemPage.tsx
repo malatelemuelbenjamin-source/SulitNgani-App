@@ -15,6 +15,7 @@ import { ScannerCameraView } from '@/src/components/stamp/ScannerCameraView';
 import { ManualCodeEntry } from '@/src/components/stamp/ManualCodeEntry';
 import { StampConfirmationDialog } from '@/src/components/stamp/StampConfirmationDialog';
 import { StampSuccessScreen } from '@/src/components/stamp/StampSuccessScreen';
+import { ScannerPermissionGuard } from '@/src/components/stamp/ScannerPermissionGuard';
 import { RewardPermissionGuard } from '@/src/components/reward/RewardPermissionGuard';
 import { RedemptionConfirmationDialog } from '@/src/components/reward/RedemptionConfirmationDialog';
 import { RedemptionSuccessScreen } from '@/src/components/reward/RedemptionSuccessScreen';
@@ -298,19 +299,12 @@ export function BusinessRewardRedeemPage() {
           }
         />
 
-        <RewardPermissionGuard
-          requiredPermissions={
-            mode === 'redeem'
-              ? ['rewards.verify', 'rewards.redeem']
-              : ['rewards.verify', 'rewards.redeem']
-          }
+        {/* Explicit Scanner Mode Switcher */}
+        <div
+          role="tablist"
+          aria-label="Scanner mode"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[20px] border border-[#E2E8E4] dark:border-[#233830] bg-white dark:bg-[#111E19] p-2"
         >
-          {/* Explicit Scanner Mode Switcher */}
-          <div
-            role="tablist"
-            aria-label="Scanner mode"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[20px] border border-[#E2E8E4] dark:border-[#233830] bg-white dark:bg-[#111E19] p-2"
-          >
             <button
               type="button"
               role="tab"
@@ -345,6 +339,9 @@ export function BusinessRewardRedeemPage() {
           </div>
 
           {/* Active Mode Indicator */}
+          {(() => {
+            const content = (
+              <>
           <div
             className={cn(
               'rounded-[16px] border px-4 py-3 text-xs font-semibold flex items-center gap-2',
@@ -534,7 +531,18 @@ export function BusinessRewardRedeemPage() {
             }}
             onConfirm={(payload) => void handleConfirmStamp(payload)}
           />
-        </RewardPermissionGuard>
+              </>
+            );
+            return mode === 'redeem' ? (
+              <RewardPermissionGuard requiredPermissions={['rewards.verify', 'rewards.redeem']}>
+                {content}
+              </RewardPermissionGuard>
+            ) : (
+              <ScannerPermissionGuard requiredPermissions={['scanner.access', 'stamps.issue']}>
+                {content}
+              </ScannerPermissionGuard>
+            );
+          })()}
       </div>
     </BusinessDashboardLayout>
   );
