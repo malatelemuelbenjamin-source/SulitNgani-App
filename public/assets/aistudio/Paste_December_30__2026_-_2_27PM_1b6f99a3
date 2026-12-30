@@ -1,0 +1,1418 @@
+# SULITNGANI — PHASE 5
+## ULTRA-PREMIUM CUSTOMER ACCOUNTS & DIGITAL LOYALTY WALLET
+### MASTER DEVELOPMENT PROMPT
+
+You are a senior full-stack developer, SaaS architect,
+database engineer, UI/UX designer, and QA engineer.
+
+Your mission is to implement Phase 5 of SulitNgani,
+a multi-tenant digital loyalty rewards platform.
+
+Official tagline:
+"Ang Bawat Bili, May Reward!"
+
+Initial market:
+Marinduque, Philippines.
+
+Supported municipalities:
+- Boac
+- Gasan
+- Buenavista
+- Mogpog
+- Santa Cruz
+- Torrijos
+
+Future expansion:
+Nationwide Philippines.
+
+==================================================
+1. EXISTING PROJECT STATUS
+==================================================
+
+Phase 1:
+Foundation, branding, authentication.
+
+Phase 2:
+Super Admin Management System.
+
+Phase 3:
+Business Management, Multi-Branch & Staff System.
+
+Phase 4:
+Digital Loyalty Card Designer.
+
+Phase 4 completion report:
+
+- 10/10 automated tests passed.
+- TypeScript: 0 errors.
+- Production Vite build succeeded.
+- Six-step loyalty card designer.
+- Live card preview.
+- Ten design presets.
+- 3–30 stamp configuration.
+- Five reward types.
+- Multi-branch assignment.
+- Campaign version snapshots.
+- Campaign lifecycle history.
+- Eight loyalty permissions.
+- Atomic publishing RPC.
+
+Existing migration:
+
+supabase/migrations/
+20261230000005_phase4_loyalty_cards.sql
+
+Known limitations:
+
+- Hosted Supabase credentials are not configured.
+- Live RLS and RPC testing remains pending.
+- Local logo uploads are capped at 350 KB.
+- Supabase Storage supports 2 MB uploads.
+- Business owner route guards remain active.
+- Staff authentication expansion remains pending.
+
+Do not assume pending integrations are completed.
+
+==================================================
+2. CRITICAL DEVELOPMENT RULES
+==================================================
+
+Before implementing Phase 5:
+
+1. Inspect the entire existing project.
+2. Inspect database migrations.
+3. Inspect authentication architecture.
+4. Inspect existing user roles.
+5. Inspect loyalty campaign services.
+6. Inspect existing routing.
+7. Inspect local storage architecture.
+8. Inspect permissions and business context.
+
+Preserve ALL Phase 1–4 functionality.
+
+Do not:
+
+- Rebuild the application from scratch.
+- Delete existing working features.
+- Replace the existing design system.
+- Modify previous migrations.
+- Introduce unnecessary dependencies.
+- Create fake production records.
+- Create fake customer accounts.
+- Create fake loyalty campaigns.
+- Create fake stamp transactions.
+- Hardcode customer statistics.
+- Expose private credentials.
+- Silently fall back from Supabase to localStorage.
+- Implement future phases prematurely.
+
+Use incremental development only.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+Continue using:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+Backend:
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Row Level Security
+- Supabase Storage
+
+Deployment:
+- Vercel
+- GitHub
+
+Application:
+- Progressive Web App
+- Responsive Web Application
+
+Maintain existing local development mode.
+
+==================================================
+4. OFFICIAL SULITNGANI DESIGN SYSTEM
+==================================================
+
+Primary Emerald:
+#087F5B
+
+Dark Emerald:
+#064E3B
+
+Deep Forest:
+#052E26
+
+Light Mint:
+#D1FAE5
+
+Premium Gold:
+#F5B942
+
+Background:
+#F7F9F7
+
+Primary Text:
+#14251F
+
+Typography:
+- Plus Jakarta Sans
+- Inter
+
+Customer interface direction:
+
+- Ultra-premium digital wallet
+- Modern Filipino rewards platform
+- Elegant digital loyalty cards
+- Mobile-first design
+- Premium card animations
+- Smooth page transitions
+- Rounded corners
+- Modern iconography
+- Accessible typography
+- Clean navigation
+- Responsive layouts
+- Professional empty states
+
+Avoid:
+
+- Cartoonish interface
+- Excessive gradients
+- Excessive animations
+- Overcrowded screens
+- Fake rewards
+- Fake customer activity
+
+==================================================
+5. CUSTOMER ROLE SYSTEM
+==================================================
+
+Extend existing authentication and roles.
+
+Supported roles:
+
+- Super Admin
+- Business Owner
+- Business Manager
+- Business Staff
+- Customer
+
+Customer must be a distinct role.
+
+Customers must NOT have access to:
+
+- Super Admin Dashboard
+- Business Dashboard
+- Business Management
+- Staff Management
+- Business Subscription Management
+- Loyalty Card Designer
+- Private business records
+- Other customer accounts
+
+Preserve existing business roles.
+
+Do not overwrite existing roles when a user
+registers or updates their customer profile.
+
+If the architecture supports multiple roles,
+preserve authorized role switching.
+
+Never allow users to assign themselves
+administrative or business owner privileges.
+
+==================================================
+6. CUSTOMER AUTHENTICATION
+==================================================
+
+Create a complete customer authentication flow.
+
+Features:
+
+- Customer registration
+- Customer login
+- Email verification
+- Forgot password
+- Password reset
+- Secure logout
+- Session persistence
+- Session expiration handling
+- Authentication error handling
+- Protected customer routes
+
+Use existing Supabase Authentication.
+
+Support email and password authentication.
+
+Google sign-in may be enabled only when
+properly configured in Supabase.
+
+Do not display a working Google login button
+if the provider is not configured.
+
+Registration fields:
+
+- Full name
+- Email address
+- Password
+- Confirm password
+- Municipality
+- Terms acceptance
+
+Optional:
+
+- Phone number
+- Barangay
+
+Validate all required fields.
+
+Do not store passwords in application tables
+or localStorage.
+
+Use Supabase Auth for hosted authentication.
+
+Never simulate successful hosted authentication.
+
+For local development mode, clearly label
+authentication as development-only.
+
+==================================================
+7. CUSTOMER ONBOARDING
+==================================================
+
+Create a polished customer onboarding flow.
+
+STEP 1:
+Welcome to SulitNgani
+
+STEP 2:
+Personal Information
+
+STEP 3:
+Location Selection
+
+STEP 4:
+How Digital Loyalty Cards Work
+
+STEP 5:
+Enter Customer Dashboard
+
+Welcome message:
+
+"Welcome to SulitNgani!"
+
+"Collect digital loyalty cards from participating
+businesses and enjoy rewards as you shop."
+
+Tagline:
+
+"Ang Bawat Bili, May Reward!"
+
+Location selection:
+
+- Boac
+- Gasan
+- Buenavista
+- Mogpog
+- Santa Cruz
+- Torrijos
+
+Use existing municipality records.
+
+Support future municipalities and provinces
+through database configuration.
+
+Do not hardcode the entire platform permanently
+to Marinduque.
+
+Allow customers to skip optional information.
+
+Do not request unnecessary sensitive data.
+
+==================================================
+8. CUSTOMER DASHBOARD
+==================================================
+
+Create:
+
+/customer/dashboard
+
+Dashboard title:
+
+"My SulitNgani"
+
+Display:
+
+- Customer greeting
+- Customer profile avatar
+- My Loyalty Cards
+- Active Loyalty Cards
+- Available Reward Progress
+- Participating Businesses
+- Recently Added Cards
+
+Use actual database records only.
+
+Dashboard summary:
+
+- Total Cards
+- Active Cards
+- Completed Cards
+- Available Rewards
+
+Completed cards and available rewards must
+remain zero unless supported by verified data.
+
+Do not invent customer stamp progress.
+
+Do not generate rewards in Phase 5.
+
+Primary actions:
+
+- Open My Wallet
+- Explore Businesses
+- View Profile
+
+Include:
+
+- Loading skeletons
+- Empty states
+- Error handling
+- Retry actions
+- Responsive layouts
+
+==================================================
+9. CUSTOMER DIGITAL LOYALTY WALLET
+==================================================
+
+Create:
+
+/customer/wallet
+
+Page title:
+
+"My Loyalty Wallet"
+
+Subtitle:
+
+"All your digital loyalty cards in one place."
+
+Create a premium digital wallet interface.
+
+Each loyalty card must display:
+
+- Business logo
+- Business name
+- Campaign name
+- Campaign design
+- Brand colors
+- Stamp grid
+- Required stamp count
+- Actual collected stamp count
+- Reward description
+- Campaign expiration
+- Assigned branch information
+- Card status
+
+Reuse Phase 4 LoyaltyCardPreview component.
+
+Do not create a separate incompatible
+card rendering system.
+
+Wallet features:
+
+- Grid view
+- List view
+- Search cards
+- Filter by business
+- Filter by status
+- Sort by recently added
+- Sort by expiration
+- Open card details
+
+Card statuses:
+
+- Active
+- Expired
+- Unavailable
+- Archived
+
+Determine statuses using actual campaign data.
+
+Newly enrolled cards start with zero stamps.
+
+Never allow customers to manually increase
+their stamp count.
+
+==================================================
+10. CUSTOMER LOYALTY CARD ENROLLMENT
+==================================================
+
+Implement customer enrollment into eligible
+published loyalty campaigns.
+
+Create:
+
+/customer/loyalty-cards/:id
+
+Customer can:
+
+- View campaign details
+- Read reward mechanics
+- View participating branches
+- Read terms and conditions
+- View campaign validity
+- Add eligible card to wallet
+
+Primary button:
+
+"Add to My Wallet"
+
+Before enrollment validate:
+
+- Customer is authenticated.
+- Campaign exists.
+- Campaign is published.
+- Campaign is currently active.
+- Business is active.
+- Business is eligible.
+- Campaign is not expired.
+- At least one eligible branch exists.
+- Customer is not already enrolled.
+
+Enrollment must be atomic.
+
+Prevent duplicate enrollment using
+database constraints and backend validation.
+
+After successful enrollment:
+
+- Create actual wallet membership.
+- Initialize stamp progress to zero.
+- Record enrollment timestamp.
+- Display success confirmation.
+- Make card visible in customer wallet.
+
+Do not issue stamps during enrollment.
+
+Do not issue rewards during enrollment.
+
+==================================================
+11. CUSTOMER CARD DETAILS
+==================================================
+
+Create:
+
+/customer/wallet/:id
+
+Display:
+
+- Full digital loyalty card
+- Business information
+- Campaign description
+- Actual stamp progress
+- Reward mechanics
+- Required stamps
+- Reward conditions
+- Campaign schedule
+- Eligible branches
+- Terms and conditions
+
+Include a progress indicator.
+
+Example:
+
+0 / 10 stamps
+
+0% completed
+
+Progress must come from actual verified
+customer stamp records when available.
+
+Phase 6 will implement stamp issuance.
+
+Until then, all newly enrolled cards
+must have zero collected stamps.
+
+Do not provide manual stamp buttons.
+
+Do not create fake QR codes.
+
+Do not create fake redemption buttons.
+
+==================================================
+12. BUSINESS DISCOVERY — LIMITED SCOPE
+==================================================
+
+Create:
+
+/customer/explore
+
+Purpose:
+
+Allow customers to discover eligible
+published loyalty campaigns.
+
+This is not yet the full marketplace.
+
+Full marketplace belongs to Phase 11.
+
+Display actual eligible businesses.
+
+Business card information:
+
+- Business logo
+- Business name
+- Business category
+- Municipality
+- Public business description
+- Available loyalty campaigns
+- Public branch information
+
+Features:
+
+- Search business name
+- Filter municipality
+- Filter business category
+- View business details
+- View available loyalty cards
+- Add eligible loyalty card to wallet
+
+Only show verified and eligible businesses
+according to existing platform rules.
+
+Never expose:
+
+- Private business email
+- Private owner information
+- Internal business notes
+- Subscription payment records
+- Staff permissions
+- Private analytics
+- Draft loyalty campaigns
+
+Use public-safe database views or
+authorized backend functions.
+
+==================================================
+13. CUSTOMER PROFILE MANAGEMENT
+==================================================
+
+Create:
+
+/customer/profile
+
+Profile fields:
+
+- Full name
+- Profile picture
+- Email address
+- Municipality
+- Barangay
+- Optional phone number
+- Account creation date
+
+Allow:
+
+- Edit profile
+- Update avatar
+- Update municipality
+- Update barangay
+- Change password
+- Notification preferences
+- Logout
+
+Email changes must follow Supabase
+authentication verification requirements.
+
+Do not directly update auth credentials
+through public profile tables.
+
+Validate uploaded avatars.
+
+Use authorized Supabase Storage policies.
+
+Do not allow customers to modify:
+
+- Role
+- Account privileges
+- Customer stamp count
+- Reward status
+- Business ownership
+- Subscription permissions
+
+==================================================
+14. CUSTOMER NOTIFICATIONS
+==================================================
+
+Create:
+
+/customer/notifications
+
+Support actual customer notifications.
+
+Initial notification events:
+
+- Loyalty card added
+- Loyalty campaign updated
+- Loyalty campaign paused
+- Loyalty campaign expired
+- Loyalty campaign archived
+- Account profile updated
+
+Use existing notification infrastructure
+where appropriate.
+
+Features:
+
+- Unread notification count
+- Mark as read
+- Mark all as read
+- Notification history
+- Empty state
+
+Only generate notifications from real events.
+
+Expiration notifications require an actual
+scheduling mechanism.
+
+If scheduling is unavailable, calculate
+expiration status when loading the wallet.
+
+Do not simulate background jobs.
+
+Do not send fake emails or notifications.
+
+==================================================
+15. CUSTOMER NAVIGATION
+==================================================
+
+Desktop:
+
+Customer sidebar navigation:
+
+- Dashboard
+- My Wallet
+- Explore Businesses
+- Notifications
+- My Profile
+- Settings
+- Logout
+
+Mobile:
+
+Create a premium bottom navigation.
+
+Tabs:
+
+1. Home
+2. Wallet
+3. Explore
+4. Notifications
+5. Profile
+
+Use active navigation indicators.
+
+Respect mobile safe areas.
+
+Ensure navigation does not overlap
+page content.
+
+Support:
+
+- Android browsers
+- iOS browsers
+- Desktop browsers
+- Installed PWA
+
+==================================================
+16. CUSTOMER ROUTES
+==================================================
+
+Implement:
+
+/customer/dashboard
+/customer/wallet
+/customer/wallet/:id
+/customer/explore
+/customer/businesses/:id
+/customer/loyalty-cards/:id
+/customer/notifications
+/customer/profile
+/customer/settings
+
+Authentication routes should follow
+existing project conventions.
+
+Protect all private customer routes.
+
+Use role-aware routing after login.
+
+Customers must not be redirected to
+business dashboards by default.
+
+Preserve existing business and admin routes.
+
+==================================================
+17. DATABASE ARCHITECTURE
+==================================================
+
+Create an incremental Supabase migration.
+
+Suggested filename:
+
+supabase/migrations/
+20261230000006_phase5_customer_wallet.sql
+
+Inspect migration history first.
+
+Use the next available migration version.
+
+Create or extend existing tables:
+
+A. customer_profiles
+
+Fields:
+
+- id
+- user_id
+- full_name
+- avatar_url
+- municipality_id
+- barangay
+- phone
+- onboarding_completed
+- created_at
+- updated_at
+
+Reuse existing user profile tables
+if already available.
+
+Avoid duplicate user identity records.
+
+B. customer_wallet_cards
+
+Fields:
+
+- id
+- customer_id
+- campaign_id
+- business_id
+- campaign_version_id
+- enrollment_status
+- enrolled_at
+- created_at
+- updated_at
+
+Unique constraint:
+
+customer_id + campaign_id
+
+C. customer_notifications
+
+Fields:
+
+- id
+- customer_id
+- notification_type
+- title
+- message
+- related_entity_id
+- read_at
+- created_at
+
+Reuse existing notification tables
+if compatible.
+
+D. customer_preferences
+
+Fields:
+
+- id
+- customer_id
+- notification_preferences
+- preferred_municipality_id
+- created_at
+- updated_at
+
+Reuse existing preferences infrastructure
+if available.
+
+Database requirements:
+
+- UUID primary keys
+- Foreign keys
+- Appropriate indexes
+- Unique constraints
+- Check constraints
+- Tenant isolation
+- Safe deletion behavior
+- Automatic updated_at
+- Idempotent migration patterns
+
+Do not duplicate campaign design data
+inside every wallet record.
+
+Reference existing Phase 4 campaigns
+and immutable version snapshots.
+
+==================================================
+18. CAMPAIGN VERSION INTEGRITY
+==================================================
+
+Customer wallet enrollment must reference
+the appropriate published campaign version.
+
+Preserve historical reward rules.
+
+Do not silently change:
+
+- Required stamps
+- Reward value
+- Reward eligibility
+- Reward terms
+- Customer campaign conditions
+
+If a business creates a new campaign version,
+define explicit version handling.
+
+Do not automatically transfer customers
+to materially different reward rules.
+
+Display unavailable or archived campaigns
+with clear status information.
+
+Preserve customer enrollment history.
+
+==================================================
+19. ROW LEVEL SECURITY
+==================================================
+
+Enable RLS on all customer-owned tables.
+
+Customer:
+
+- Read own profile.
+- Update permitted profile fields.
+- Read own wallet.
+- Enroll through authorized operation.
+- Read own notifications.
+- Update own notification read status.
+
+Customer must NOT:
+
+- Read another customer's wallet.
+- Modify another customer's profile.
+- Assign administrative roles.
+- Modify stamp counts.
+- Create reward transactions.
+- Modify campaign rules.
+- Enroll into invalid campaigns.
+- Access private business records.
+
+Business owners:
+
+- Must not access unrelated customer data.
+- Must not access private customer profiles
+  without an explicitly authorized workflow.
+
+Super Admin:
+
+- Follow existing administrative permissions.
+- Do not grant unrestricted access by default.
+
+Anonymous users:
+
+- No access to private customer data.
+- Public campaign discovery only through
+  explicitly approved public-safe access.
+
+Enforce security in the database
+and backend, not just frontend UI.
+
+==================================================
+20. ATOMIC ENROLLMENT OPERATION
+==================================================
+
+Create an authorized backend operation.
+
+Suggested RPC:
+
+enroll_customer_in_loyalty_campaign
+
+Input:
+
+- campaign_id
+
+The operation must:
+
+1. Resolve authenticated user.
+2. Resolve customer profile.
+3. Validate campaign eligibility.
+4. Validate business eligibility.
+5. Validate campaign schedule.
+6. Validate published version.
+7. Check duplicate enrollment.
+8. Create wallet membership.
+9. Record actual enrollment event.
+10. Return confirmed enrollment result.
+
+Use transactional database operations.
+
+Prevent race conditions.
+
+Prevent duplicate enrollment requests.
+
+Do not trust customer_id supplied
+by the frontend.
+
+Use the authenticated session identity.
+
+If SECURITY DEFINER is required,
+restrict execution privileges and use
+a safe search_path.
+
+==================================================
+21. CUSTOMER PERMISSIONS
+==================================================
+
+Add customer permissions following
+the existing permission architecture.
+
+Suggested permissions:
+
+customer.dashboard.view
+customer.profile.view
+customer.profile.edit
+customer.wallet.view
+customer.wallet.enroll
+customer.campaigns.view
+customer.notifications.view
+customer.notifications.manage
+
+Preserve all existing permissions.
+
+Customers cannot grant permissions
+to themselves.
+
+Do not modify existing business
+owner or staff permissions.
+
+==================================================
+22. LOCAL DEVELOPMENT STORAGE
+==================================================
+
+Maintain compatibility with existing
+Local Development Storage mode.
+
+Suggested storage keys:
+
+sulitngani_customer_profiles_v1
+
+sulitngani_customer_wallet_v1
+
+sulitngani_customer_notifications_v1
+
+sulitngani_customer_preferences_v1
+
+Local mode must:
+
+- Persist actual user-created records.
+- Preserve records after refresh.
+- Separate customer records by user ID.
+- Prevent duplicate enrollment.
+- Respect application-level permissions.
+- Support wallet search and filtering.
+- Support profile updates.
+- Support campaign eligibility validation.
+
+Clearly label local mode.
+
+Local storage is not production-grade
+authentication or security.
+
+Hosted Supabase mode must never silently
+fall back to local storage.
+
+Document migration limitations.
+
+==================================================
+23. COMPONENT ARCHITECTURE
+==================================================
+
+Create reusable components:
+
+CustomerLayout
+CustomerSidebar
+CustomerBottomNavigation
+CustomerDashboard
+CustomerWelcome
+CustomerProfileForm
+CustomerOnboarding
+CustomerWallet
+CustomerWalletCard
+CustomerWalletFilters
+CustomerCardDetails
+CustomerCampaignDetails
+CustomerBusinessExplorer
+CustomerBusinessCard
+CustomerNotificationCenter
+CustomerSettings
+CustomerEmptyState
+CustomerLoadingSkeleton
+EnrollmentConfirmationDialog
+
+Reuse Phase 4 components:
+
+LoyaltyCardPreview
+StampGridPreview
+CampaignStatusBadge
+
+Create services:
+
+customerProfileService
+customerWalletService
+customerEnrollmentService
+customerNotificationService
+customerDiscoveryService
+
+Create strict TypeScript types:
+
+CustomerProfile
+CustomerWalletCard
+CustomerEnrollment
+CustomerNotification
+CustomerPreferences
+CustomerWalletStatus
+
+Avoid unnecessary any types.
+
+==================================================
+24. PREMIUM CUSTOMER EXPERIENCE
+==================================================
+
+Customer wallet should feel like
+a professional digital rewards wallet.
+
+Design elements:
+
+- Elegant loyalty cards
+- Emerald and gold accents
+- Smooth card transitions
+- Progress indicators
+- Premium empty states
+- Responsive card grids
+- Accessible controls
+- Subtle loading animations
+
+Empty wallet state:
+
+"Your wallet is empty."
+
+"Discover participating businesses and
+add your first digital loyalty card."
+
+Button:
+
+"Explore Businesses"
+
+No available campaigns state:
+
+"No loyalty cards available yet."
+
+"Check back when participating businesses
+publish their loyalty programs."
+
+Do not populate empty states with
+fake businesses or fake campaigns.
+
+==================================================
+25. PWA AND RESPONSIVE DESIGN
+==================================================
+
+Maintain existing PWA functionality.
+
+Customer pages must work on:
+
+- Small mobile screens
+- Large mobile screens
+- Tablets
+- Laptops
+- Desktop monitors
+
+Ensure:
+
+- No horizontal overflow.
+- No overlapping navigation.
+- Readable stamp grids.
+- Accessible touch targets.
+- Fast loading.
+- Keyboard accessibility.
+- Reduced-motion support.
+- Proper form labels.
+
+Do not cache private customer data
+in public service worker caches.
+
+Ensure logout clears sensitive
+client-side session state appropriately.
+
+==================================================
+26. DATA PRIVACY
+==================================================
+
+Follow privacy-by-design principles.
+
+Collect only necessary customer data.
+
+Provide:
+
+- Privacy information
+- Terms acceptance
+- Profile management
+- Notification preferences
+- Account deletion request mechanism
+
+Do not claim account deletion is complete
+unless the actual deletion process exists.
+
+Preserve legally or operationally required
+records according to configured policies.
+
+Do not expose personal customer information
+through public business discovery.
+
+Do not collect government IDs.
+
+Do not require precise GPS location.
+
+Municipality and optional barangay
+selection are sufficient for Phase 5.
+
+==================================================
+27. AUTOMATED TESTING
+==================================================
+
+Use the existing testing framework.
+
+Add tests for:
+
+1. Customer registration validation.
+2. Customer login routing.
+3. Customer profile creation.
+4. Customer profile updates.
+5. Customer onboarding.
+6. Wallet enrollment.
+7. Duplicate enrollment prevention.
+8. Unpublished campaign rejection.
+9. Expired campaign rejection.
+10. Paused campaign rejection.
+11. Archived campaign rejection.
+12. Cross-customer isolation.
+13. Customer route protection.
+14. Business route protection.
+15. Wallet persistence.
+16. Wallet filtering.
+17. Campaign version integrity.
+18. Notification read status.
+19. Local storage persistence.
+20. Supabase error handling.
+21. Unauthorized role modification.
+22. Responsive customer navigation.
+23. Existing Phase 1–4 regression.
+24. Atomic enrollment behavior.
+
+Do not claim tests passed
+unless actually executed.
+
+Mark live Supabase tests as PENDING
+when credentials are unavailable.
+
+==================================================
+28. DATABASE AND SECURITY AUDIT
+==================================================
+
+Verify:
+
+- RLS enabled.
+- Customer data isolation.
+- Foreign key integrity.
+- Duplicate enrollment constraints.
+- Authorized enrollment operation.
+- Public-safe campaign discovery.
+- Protected customer routes.
+- No privilege escalation.
+- No direct stamp modification.
+- No private credentials exposed.
+- Safe avatar uploads.
+- No unauthorized business data access.
+- No silent local storage fallback.
+
+Live database verification requires
+an actual hosted Supabase environment.
+
+Do not mark live RLS tests as PASS
+based only on static SQL inspection.
+
+==================================================
+29. DOCUMENTATION
+==================================================
+
+Create:
+
+docs/PHASE_5_CUSTOMER_SYSTEM.md
+
+docs/PHASE_5_CUSTOMER_WALLET.md
+
+docs/PHASE_5_DATABASE_GUIDE.md
+
+docs/PHASE_5_TESTING_GUIDE.md
+
+docs/PHASE_5_AUDIT_REPORT.md
+
+Document:
+
+- Customer authentication
+- Customer onboarding
+- Customer wallet
+- Enrollment process
+- Customer routes
+- Database schema
+- RLS policies
+- Permissions
+- Migration instructions
+- Local development mode
+- Hosted Supabase setup
+- Testing procedures
+- Known limitations
+- Phase 6 dependencies
+
+Update README.md.
+
+Preserve all Phase 1–4 documentation.
+
+==================================================
+30. FINAL PHASE 5 AUDIT
+==================================================
+
+Before declaring completion:
+
+Run:
+
+- Production build
+- TypeScript type-check
+- Lint
+- Automated tests
+
+Verify:
+
+- Customer registration
+- Customer authentication
+- Customer dashboard
+- Customer onboarding
+- Customer wallet
+- Campaign enrollment
+- Duplicate prevention
+- Customer profile
+- Business discovery
+- Notifications
+- Mobile responsiveness
+- Database migration
+- RLS policies
+- Existing Phase 1–4 features
+
+Report each item as:
+
+PASS
+FAIL
+PENDING
+NOT APPLICABLE
+
+Include actual command results.
+
+Fix all detected build errors.
+
+Fix all detected TypeScript errors.
+
+Fix all detected runtime errors.
+
+Do not hide unresolved issues.
+
+==================================================
+31. STRICT PHASE 5 BOUNDARIES
+==================================================
+
+DO NOT IMPLEMENT:
+
+- QR code generation for transactions
+- QR scanning
+- Actual stamp issuance
+- Stamp transaction processing
+- Manual stamp granting
+- Reward redemption
+- Coupon redemption
+- Referral programs
+- Payment gateway
+- Automated subscription billing
+- Full marketplace
+- Customer purchase history
+- Transaction-based analytics
+
+These belong to future phases.
+
+Do not create fake functionality
+for future features.
+
+==================================================
+32. REQUIRED COMPLETION REPORT
+==================================================
+
+After implementation, provide:
+
+A. Phase 5 implementation summary
+
+B. Files created
+
+C. Files modified
+
+D. Customer routes implemented
+
+E. Database migration filename
+
+F. Database tables added
+
+G. Customer permissions added
+
+H. Automated tests executed
+
+I. Production build result
+
+J. TypeScript result
+
+K. Supabase integration status
+
+L. RLS verification status
+
+M. Known limitations
+
+N. Phase 1–4 regression audit
+
+O. Phase 5 completion checklist
+
+P. Remaining production deployment tasks
+
+Be completely honest about
+untested functionality.
+
+STOP after completing Phase 5.
+
+Do not automatically proceed to Phase 6.
+
+Wait for explicit approval.

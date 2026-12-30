@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-emerald-brand: #087f5b;
+  --color-emerald-dark: #064e3b;
+  --color-emerald-forest: #052e26;
+  --color-mint-soft: #d1fae5;
+  --color-gold-accent: #f5b942;
+
+  --color-canvas-light: #f7f9f7;
+  --color-surface-light: #ffffff;
+  --color-ink-primary: #14251f;
+  --color-ink-secondary: #64748b;
+  --color-line-light: #e2e8e4;
+
+  --color-canvas-dark: #0b1512;
+  --color-surface-dark: #14231e;
+  --color-line-dark: #233830;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #087f5b;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth fade-in for dialogs and notifications */
+@keyframes sn-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sn-in {
+  animation: sn-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}

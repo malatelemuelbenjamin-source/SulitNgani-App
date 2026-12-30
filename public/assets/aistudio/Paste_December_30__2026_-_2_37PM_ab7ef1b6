@@ -1,0 +1,1363 @@
+# SULITNGANI — PHASE 6
+## ULTRA-PREMIUM QR SCANNING & DIGITAL STAMP ENGINE
+### MASTER FULL-STACK DEVELOPMENT PROMPT
+
+You are a senior full-stack engineer, SaaS architect,
+database engineer, product designer, and QA engineer.
+
+Your mission is to implement Phase 6 of SulitNgani.
+
+Official tagline:
+"Ang Bawat Bili, May Reward!"
+
+Initial deployment:
+Marinduque, Philippines.
+
+Municipalities:
+- Boac
+- Gasan
+- Buenavista
+- Mogpog
+- Santa Cruz
+- Torrijos
+
+Future expansion:
+Nationwide Philippines.
+
+==================================================
+1. EXISTING PROJECT STATUS
+==================================================
+
+Phase 1: Foundation & Authentication
+Phase 2: Super Admin Management
+Phase 3: Business, Branch & Staff Management
+Phase 4: Digital Loyalty Card Designer
+Phase 5: Customer Accounts & Digital Wallet
+
+All previous phases must remain functional.
+
+Phase 5 completion report:
+
+- compile_applet succeeded.
+- TypeScript checking passed with 0 errors.
+- Phase 4 automated tests: 10/10 passed.
+- Phase 5 automated tests: 10/10 passed.
+- Customer registration and onboarding completed.
+- Customer wallet and enrollment completed.
+- Campaign version snapshots implemented.
+- Customer profile and notifications implemented.
+- Hosted Supabase verification remains pending.
+
+Existing migrations include:
+
+supabase/migrations/
+20261230000005_phase4_loyalty_cards.sql
+
+supabase/migrations/
+20261230000006_phase5_customer_wallet.sql
+
+Inspect actual project files before implementation.
+
+Do not assume the completion report guarantees
+every feature works correctly.
+
+==================================================
+2. CRITICAL DEVELOPMENT RULES
+==================================================
+
+Before writing code:
+
+1. Inspect the existing architecture.
+2. Inspect all database migrations.
+3. Inspect authentication and RBAC.
+4. Inspect customer wallet services.
+5. Inspect loyalty campaign services.
+6. Inspect business and branch management.
+7. Inspect existing notification infrastructure.
+8. Inspect local development storage.
+9. Inspect existing automated tests.
+10. Inspect existing route guards.
+
+Preserve all Phase 1–5 features.
+
+Do not rebuild the application.
+
+Do not remove existing routes.
+
+Do not overwrite existing migrations.
+
+Do not introduce fake production data.
+
+Do not create fake transactions.
+
+Do not hardcode customer stamp counts.
+
+Do not simulate successful hosted operations.
+
+Do not expose private credentials.
+
+Implement Phase 6 only.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+Backend:
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Row Level Security
+- Transactional RPC functions
+
+Deployment:
+- Vercel
+- GitHub
+
+Application:
+- Responsive Web App
+- Progressive Web App
+
+Continue supporting local development mode.
+
+Hosted Supabase mode must never silently
+fall back to localStorage.
+
+==================================================
+4. OFFICIAL DESIGN SYSTEM
+==================================================
+
+Primary Emerald: #087F5B
+Dark Emerald: #064E3B
+Deep Forest: #052E26
+Light Mint: #D1FAE5
+Premium Gold: #F5B942
+Background: #F7F9F7
+Primary Text: #14251F
+
+Typography:
+- Plus Jakarta Sans
+- Inter
+
+Design direction:
+
+- Premium fintech-inspired interface
+- Professional digital rewards platform
+- Mobile-first scanner experience
+- Large accessible controls
+- Clear transaction confirmation
+- Elegant success animations
+- Accessible error messages
+- Smooth but lightweight transitions
+- Consistent existing dashboard design
+
+Avoid unnecessary visual clutter.
+
+==================================================
+5. PHASE 6 CORE MODULES
+==================================================
+
+Implement:
+
+A. Customer QR Code Generator
+B. Secure QR Session Management
+C. Business QR Scanner
+D. Stamp Transaction Engine
+E. Staff Authorization
+F. Transaction Confirmation
+G. Duplicate Prevention
+H. Anti-Fraud Controls
+I. Stamp Transaction History
+J. Stamp Reversal
+K. Customer Progress Synchronization
+L. Notifications
+M. Multi-Branch Tracking
+N. Database Integration
+O. Testing and Audit
+
+==================================================
+6. CUSTOMER QR CODE SYSTEM
+==================================================
+
+Add a QR action inside the existing
+customer loyalty wallet card details.
+
+Button:
+
+"Show My QR Code"
+
+Suggested route:
+
+/customer/wallet/:id/qr
+
+The QR code identifies a specific eligible
+customer wallet enrollment.
+
+Do not embed:
+
+- Customer password
+- Email address
+- Phone number
+- Raw personal information
+- Authentication access token
+- Refresh token
+- Supabase credentials
+- Administrative permissions
+
+Use a cryptographically random,
+opaque, short-lived transaction token.
+
+Generate tokens using a trusted backend.
+
+QR session requirements:
+
+- Bound to authenticated customer.
+- Bound to wallet enrollment.
+- Bound to campaign.
+- Bound to business.
+- Expiration timestamp.
+- Single-use redemption for stamp issuance.
+- Server-side validation.
+- Revocation support.
+
+Suggested validity:
+
+60 seconds, configurable by backend policy.
+
+Display:
+
+- Business logo
+- Business name
+- Campaign name
+- Customer loyalty card
+- QR code
+- Countdown timer
+- Expiration status
+- Refresh QR button
+
+Expired QR codes must become unusable.
+
+Refreshing must invalidate the previous
+unused token for that wallet enrollment.
+
+Do not generate production tokens
+using frontend-only random values.
+
+==================================================
+7. CUSTOMER QR ELIGIBILITY
+==================================================
+
+Before generating a QR session, verify:
+
+- Customer is authenticated.
+- Wallet enrollment belongs to customer.
+- Campaign exists.
+- Campaign is published.
+- Campaign is within its active schedule.
+- Business is active.
+- Campaign is not paused.
+- Campaign is not archived.
+- Campaign is not expired.
+- Customer enrollment is eligible.
+- Campaign version is valid.
+
+If any requirement fails:
+
+Display a clear error.
+
+Do not generate a usable QR code.
+
+==================================================
+8. BUSINESS SCANNER ROUTES
+==================================================
+
+Implement:
+
+/business/scanner
+/business/scanner/history
+/business/scanner/transactions/:id
+
+Follow existing routing conventions.
+
+Allow authorized business owners,
+managers and staff according to permissions.
+
+IMPORTANT:
+
+Phase 3 currently has owner-only route guards.
+
+Extend authentication and route guards
+to support authorized staff and managers.
+
+Implement secure staff access through
+the existing invitation and membership system.
+
+Do not grant full owner access to staff.
+
+Do not allow staff to self-assign roles.
+
+Preserve existing owner permissions.
+
+==================================================
+9. BUSINESS QR SCANNER INTERFACE
+==================================================
+
+Create a premium scanner dashboard.
+
+Page title:
+
+"Scan Customer QR"
+
+Subtitle:
+
+"Scan a customer's loyalty card to
+record an eligible purchase stamp."
+
+Display:
+
+- Current business
+- Active branch
+- Authorized staff identity
+- Camera preview
+- Scanner frame
+- Camera status
+- Start scanning button
+- Stop scanning button
+- Manual code entry
+- Recent transaction history
+
+Camera features:
+
+- Rear camera preference on mobile
+- Camera selection when supported
+- Flashlight toggle when supported
+- Camera permission handling
+- Camera unavailable error
+- Permission denied instructions
+- Camera cleanup on navigation
+- Pause scanning after detection
+- Prevent repeated frame submissions
+
+Use a maintained QR scanning library
+compatible with the existing project.
+
+Camera access must require user action.
+
+Do not automatically activate cameras
+on page load.
+
+Use HTTPS-compatible browser APIs.
+
+==================================================
+10. MANUAL CODE ENTRY
+==================================================
+
+Provide an alternative when
+camera scanning is unavailable.
+
+Button:
+
+"Enter Code Manually"
+
+The customer QR screen may display
+a short-lived manual transaction code.
+
+Requirements:
+
+- Generated by backend.
+- Bound to the same QR session.
+- Short expiration.
+- Single-use.
+- Rate-limited validation.
+- Same authorization rules as QR scanning.
+- No raw customer IDs as manual codes.
+- No permanent reusable customer codes.
+
+Manual code entry must not bypass
+QR validation or transaction rules.
+
+==================================================
+11. QR VALIDATION FLOW
+==================================================
+
+After scanning a QR code:
+
+1. Pause the scanner.
+2. Send token to authorized backend.
+3. Validate token.
+4. Validate expiration.
+5. Validate single-use status.
+6. Validate business ownership.
+7. Validate branch eligibility.
+8. Validate staff permissions.
+9. Validate campaign eligibility.
+10. Validate wallet enrollment.
+11. Return minimal confirmation data.
+
+Do not issue a stamp immediately
+after detecting a QR code.
+
+Require explicit staff confirmation.
+
+Display:
+
+- Customer display name
+- Customer avatar if permitted
+- Business name
+- Campaign name
+- Current stamp progress
+- Required stamps
+- Selected branch
+- Reward description
+
+Do not expose unnecessary personal data.
+
+==================================================
+12. STAMP CONFIRMATION SCREEN
+==================================================
+
+Create a transaction confirmation dialog.
+
+Title:
+
+"Confirm Digital Stamp"
+
+Display:
+
+Customer:
+Actual customer display name
+
+Loyalty Card:
+Actual campaign name
+
+Current Progress:
+3 / 10 stamps
+
+After Transaction:
+4 / 10 stamps
+
+The above numbers are illustrative only.
+
+Use actual database values in production.
+
+Fields:
+
+- Purchase reference, optional
+- Purchase amount, optional
+- Staff note, optional
+
+If campaign requires minimum purchase:
+
+Require valid purchase amount.
+
+Use Philippine peso formatting.
+
+Do not claim the system independently
+verified a purchase when staff only
+entered the amount manually.
+
+Buttons:
+
+- Cancel
+- Confirm Stamp
+
+Require explicit confirmation.
+
+Default issuance:
+One stamp per eligible transaction.
+
+Do not allow arbitrary stamp quantities.
+
+==================================================
+13. ATOMIC STAMP ISSUANCE ENGINE
+==================================================
+
+Create an authorized backend operation.
+
+Suggested RPC:
+
+issue_loyalty_stamp
+
+Inputs:
+
+- qr_session_token
+- branch_id
+- idempotency_key
+- purchase_reference
+- purchase_amount
+- staff_note
+
+Resolve actor identity from auth.uid().
+
+Never trust frontend actor_id,
+business_id or customer_id.
+
+The operation must:
+
+1. Authenticate actor.
+2. Resolve authorized business membership.
+3. Verify stamp issuance permission.
+4. Validate active branch.
+5. Validate QR session.
+6. Validate campaign and enrollment.
+7. Validate campaign version.
+8. Validate minimum purchase rules.
+9. Lock relevant transaction records.
+10. Check idempotency.
+11. Check duplicate purchase reference
+    when provided and required by policy.
+12. Create immutable stamp ledger entry.
+13. Consume QR session.
+14. Update verified wallet progress.
+15. Record audit event.
+16. Create customer notification.
+17. Return confirmed transaction result.
+
+All critical changes must be atomic.
+
+Use database transactions and row locking.
+
+Prevent race conditions.
+
+Prevent concurrent double issuance.
+
+A failed transaction must not partially
+consume a QR session or add a stamp.
+
+==================================================
+14. STAMP TRANSACTION LEDGER
+==================================================
+
+Create an immutable transaction ledger.
+
+Each successful issuance records:
+
+- Transaction UUID
+- Business ID
+- Branch ID
+- Campaign ID
+- Campaign version ID
+- Wallet enrollment ID
+- Customer ID
+- Authorized actor ID
+- QR session ID
+- Transaction type
+- Stamp quantity
+- Purchase reference
+- Purchase amount
+- Staff note
+- Idempotency key
+- Created timestamp
+
+Transaction types:
+
+- STAMP_ISSUED
+- STAMP_REVERSED
+
+Do not allow ordinary users
+to edit or delete ledger entries.
+
+Corrections must use compensating
+transactions with proper authorization.
+
+Use UTC database timestamps.
+
+Display Asia/Manila time in the UI.
+
+==================================================
+15. STAMP PROGRESS ENGINE
+==================================================
+
+Calculate progress from verified
+stamp ledger transactions.
+
+Do not trust frontend stamp counts.
+
+Newly enrolled customers start at zero.
+
+Progress must reflect:
+
+- Valid stamp issuances
+- Authorized reversals
+- Campaign version requirements
+
+Prevent negative progress.
+
+Prevent progress exceeding the
+configured campaign completion limit.
+
+When required stamp count is reached:
+
+Display:
+
+"Stamp Card Completed!"
+
+Mark the card as completed
+according to verified ledger state.
+
+Do not automatically redeem a reward.
+
+Do not create a reward redemption transaction.
+
+Do not automatically reset the card.
+
+Reward redemption and new card cycles
+belong to Phase 7.
+
+==================================================
+16. CUSTOMER WALLET SYNCHRONIZATION
+==================================================
+
+Update existing customer wallet components.
+
+After successful stamp issuance:
+
+- Update actual stamp progress.
+- Update progress percentage.
+- Update stamp grid.
+- Update transaction history.
+- Display notification.
+- Display completion status when applicable.
+
+Reuse Phase 4 card preview components.
+
+Use actual verified transaction data.
+
+Support Supabase Realtime when configured.
+
+If Realtime is unavailable:
+
+Use safe refetching on page focus
+or after relevant actions.
+
+Do not expose other customers'
+transaction data through subscriptions.
+
+==================================================
+17. STAMP SUCCESS EXPERIENCE
+==================================================
+
+After successful transaction:
+
+Display a premium success screen.
+
+Title:
+
+"Stamp Added Successfully!"
+
+Display:
+
+- Business logo
+- Customer display name
+- Campaign name
+- Updated stamp count
+- Branch name
+- Transaction reference
+- Transaction timestamp
+
+Use a subtle emerald and gold
+success animation.
+
+Customer notification:
+
+"Your digital loyalty card has
+received a new stamp."
+
+Buttons:
+
+- Scan Next Customer
+- View Transaction
+
+Only show success after backend
+confirmation.
+
+Never show success for failed requests.
+
+==================================================
+18. STAFF PERMISSIONS
+==================================================
+
+Extend existing RBAC.
+
+Suggested permissions:
+
+scanner.access
+scanner.validate
+stamps.issue
+stamps.history.view
+stamps.reverse
+stamps.audit.view
+
+Business Owner:
+- Authorized scanning
+- Stamp issuance
+- Transaction history
+- Authorized reversals
+
+Business Manager:
+- According to granted permissions
+
+Business Staff:
+- Scanner access if authorized
+- Stamp issuance if authorized
+- Assigned branch access only
+
+Customer:
+- View own QR sessions
+- View own stamp history
+- View own progress
+
+Super Admin:
+- Existing authorized audit permissions
+- No automatic stamp issuance rights
+
+Enforce permissions on backend.
+
+Do not rely only on hidden buttons.
+
+==================================================
+19. MULTI-BRANCH TRANSACTION CONTROL
+==================================================
+
+Integrate the existing branch switcher.
+
+Every transaction must belong to:
+
+- Current business
+- Authorized branch
+- Eligible campaign
+
+Validate:
+
+- Branch belongs to business.
+- Branch is active.
+- Staff is assigned to branch.
+- Campaign is available at branch.
+
+Prevent cross-business transactions.
+
+Prevent unauthorized cross-branch issuance.
+
+If branch is not eligible:
+
+Display:
+
+"This loyalty card is not available
+at the selected branch."
+
+==================================================
+20. ANTI-FRAUD AND DUPLICATE PREVENTION
+==================================================
+
+Implement:
+
+- Short-lived QR sessions
+- Single-use tokens
+- Server-side expiration
+- Atomic token consumption
+- Idempotency keys
+- Duplicate request detection
+- Rate limiting
+- Replay protection
+- Staff authorization
+- Branch authorization
+- Transaction audit trail
+- Purchase reference validation
+- Concurrent request protection
+
+A repeated request with the same
+idempotency key must return the
+original result without adding
+another stamp.
+
+Reject reuse of consumed QR tokens.
+
+Do not log raw QR tokens.
+
+Store token hashes where applicable.
+
+Do not claim QR codes independently
+prove that a purchase occurred.
+
+Document remaining fraud risks.
+
+==================================================
+21. STAMP REVERSAL SYSTEM
+==================================================
+
+Allow authorized correction of
+incorrectly issued stamps.
+
+Route:
+
+/business/scanner/transactions/:id
+
+Action:
+
+"Request Stamp Reversal"
+
+Require:
+
+- Authorized reversal permission
+- Original transaction
+- Reason for reversal
+- Confirmation dialog
+
+Record:
+
+- Original transaction ID
+- Reversal actor
+- Reversal reason
+- Reversal timestamp
+- Compensating ledger entry
+
+Never delete the original transaction.
+
+Prevent reversing the same stamp twice.
+
+Prevent negative customer progress.
+
+Notify affected customer.
+
+Do not reverse completed or redeemed
+reward cycles without an explicitly
+defined future workflow.
+
+==================================================
+22. TRANSACTION HISTORY
+==================================================
+
+Business transaction history:
+
+/business/scanner/history
+
+Features:
+
+- Search transaction reference
+- Filter by branch
+- Filter by campaign
+- Filter by staff
+- Filter by date
+- Filter by transaction type
+- Pagination
+- Transaction details
+
+Display actual transaction records.
+
+Customer history:
+
+/customer/wallet/:id/history
+
+Display:
+
+- Stamp issuance
+- Stamp reversal
+- Business name
+- Branch name
+- Date and time
+- Stamp change
+- Transaction reference
+
+Customers can only view their
+own transaction history.
+
+==================================================
+23. DATABASE ARCHITECTURE
+==================================================
+
+Create an incremental migration:
+
+supabase/migrations/
+20261230000007_phase6_stamp_engine.sql
+
+Use the next available migration version
+if this filename already exists.
+
+Inspect existing schema first.
+
+Suggested tables:
+
+A. loyalty_qr_sessions
+
+Fields:
+- id
+- token_hash
+- manual_code_hash
+- customer_id
+- wallet_card_id
+- campaign_id
+- business_id
+- expires_at
+- consumed_at
+- revoked_at
+- created_at
+
+B. loyalty_stamp_transactions
+
+Fields:
+- id
+- business_id
+- branch_id
+- campaign_id
+- campaign_version_id
+- wallet_card_id
+- customer_id
+- actor_id
+- qr_session_id
+- transaction_type
+- stamp_delta
+- original_transaction_id
+- purchase_reference
+- purchase_amount
+- staff_note
+- idempotency_key
+- created_at
+
+C. stamp_transaction_audit
+
+Reuse existing activity logs
+if compatible.
+
+Requirements:
+
+- UUID primary keys
+- Foreign keys
+- Tenant consistency constraints
+- Unique idempotency constraints
+- Single-use QR session constraints
+- Appropriate indexes
+- Safe deletion behavior
+- RLS policies
+- Immutable ledger protection
+- Transactional operations
+
+Do not duplicate existing tables
+unnecessarily.
+
+==================================================
+24. BACKEND OPERATIONS
+==================================================
+
+Implement secure operations for:
+
+create_customer_qr_session
+validate_customer_qr_session
+issue_loyalty_stamp
+reverse_loyalty_stamp
+get_customer_stamp_history
+get_business_stamp_history
+
+Use appropriate RPC functions
+or authenticated backend endpoints.
+
+Restrict function execution privileges.
+
+If SECURITY DEFINER is required:
+
+- Use safe search_path.
+- Fully qualify database objects.
+- Validate auth.uid().
+- Enforce tenant membership.
+- Enforce permissions.
+- Restrict execution grants.
+
+Rate limiting must be enforced
+server-side, not only in the UI.
+
+==================================================
+25. ROW LEVEL SECURITY
+==================================================
+
+Customer:
+- Read own wallet progress.
+- Read own stamp history.
+- Create own QR session through
+  authorized backend operation.
+- Cannot insert stamp transactions.
+- Cannot modify stamp totals.
+
+Business Staff:
+- Access permitted business only.
+- Access assigned branches only.
+- Issue stamps only with permission.
+- Cannot directly edit ledger entries.
+
+Business Owner:
+- Access own business transactions.
+- Manage authorized reversals.
+- Cannot access unrelated businesses.
+
+Super Admin:
+- Follow existing admin permissions.
+
+Anonymous:
+- No access to private QR sessions.
+- No access to transaction ledger.
+
+Prevent direct database API bypass.
+
+==================================================
+26. NOTIFICATIONS
+==================================================
+
+Create actual notifications for:
+
+- Stamp successfully added
+- Stamp reversed
+- Loyalty card completed
+
+Use existing notification infrastructure.
+
+Do not create duplicate notifications
+when requests are retried.
+
+Notifications must correspond to
+committed database transactions.
+
+Do not simulate email delivery.
+
+==================================================
+27. LOCAL DEVELOPMENT MODE
+==================================================
+
+Maintain existing local storage mode.
+
+Support:
+
+- Local QR workflow simulation
+- Local transaction persistence
+- Local stamp progress
+- Local transaction history
+- Local duplicate prevention
+- Local permission checks
+- Local reversal workflow
+
+Clearly label:
+
+"Development Mode — Local Data"
+
+Local mode is not production-secure.
+
+Do not claim local tokens provide
+production-grade security.
+
+Do not store passwords or private
+authentication secrets in localStorage.
+
+Hosted mode must never silently
+switch to local mode.
+
+==================================================
+28. ERROR HANDLING
+==================================================
+
+Handle:
+
+- Invalid QR code
+- Expired QR code
+- Previously used QR code
+- Revoked QR code
+- Wrong business
+- Wrong branch
+- Inactive campaign
+- Expired campaign
+- Paused campaign
+- Unauthorized staff
+- Insufficient purchase amount
+- Completed stamp card
+- Network failure
+- Database failure
+- Duplicate transaction
+- Camera permission denied
+- Unsupported camera
+- Session expired
+
+Display clear user-friendly messages.
+
+Never expose raw database errors
+or private credentials.
+
+==================================================
+29. COMPONENT ARCHITECTURE
+==================================================
+
+Suggested reusable components:
+
+CustomerQRCode
+CustomerQRCountdown
+CustomerQRDisplay
+BusinessQRScanner
+ScannerCameraView
+ManualCodeEntry
+StampConfirmationDialog
+StampSuccessScreen
+StampProgressIndicator
+StampTransactionHistory
+StampTransactionDetails
+StampReversalDialog
+ScannerPermissionGuard
+ScannerBranchSelector
+
+Suggested services:
+
+qrSessionService
+qrScannerService
+stampTransactionService
+stampProgressService
+stampHistoryService
+stampReversalService
+
+Use strict TypeScript.
+
+Reuse existing project architecture.
+
+==================================================
+30. PWA AND MOBILE EXPERIENCE
+==================================================
+
+Optimize scanner for:
+
+- Android Chrome
+- iOS Safari
+- Desktop browsers
+- Installed PWA
+
+Requirements:
+
+- Large touch targets
+- Responsive camera preview
+- Accessible status messages
+- Safe-area support
+- No horizontal overflow
+- Low-latency scanner feedback
+- Camera cleanup
+- Reduced-motion support
+
+Do not cache private QR tokens
+in service worker caches.
+
+Do not queue offline stamp issuance
+for automatic later submission.
+
+Production issuance requires
+a live authorized backend connection.
+
+==================================================
+31. AUTOMATED TESTING
+==================================================
+
+Add Phase 6 automated tests.
+
+Test at minimum:
+
+1. QR session creation.
+2. QR session ownership.
+3. QR expiration.
+4. QR revocation.
+5. Single-use token enforcement.
+6. Invalid token rejection.
+7. Cross-business rejection.
+8. Cross-branch rejection.
+9. Staff permission enforcement.
+10. Successful stamp issuance.
+11. Duplicate request prevention.
+12. Idempotency behavior.
+13. Concurrent issuance protection.
+14. Atomic transaction rollback.
+15. Minimum purchase validation.
+16. Paused campaign rejection.
+17. Expired campaign rejection.
+18. Archived campaign rejection.
+19. Completed card protection.
+20. Correct progress calculation.
+21. Authorized reversal.
+22. Duplicate reversal rejection.
+23. Customer history isolation.
+24. Business history isolation.
+25. Notification creation.
+26. Local persistence.
+27. Supabase error handling.
+28. Phase 1–5 regression.
+29. Route protection.
+30. Staff authentication routing.
+
+Use actual automated tests.
+
+Do not claim tests passed unless executed.
+
+Separate unit tests from database
+integration tests.
+
+Live RLS and RPC tests must remain
+PENDING without a real test database.
+
+==================================================
+32. DOCUMENTATION
+==================================================
+
+Create:
+
+docs/PHASE_6_QR_SCANNER.md
+docs/PHASE_6_STAMP_ENGINE.md
+docs/PHASE_6_DATABASE_GUIDE.md
+docs/PHASE_6_TESTING_GUIDE.md
+docs/PHASE_6_AUDIT_REPORT.md
+
+Document:
+
+- QR generation
+- Scanner workflow
+- Manual code entry
+- Staff permissions
+- Staff authentication
+- Transaction lifecycle
+- Anti-fraud controls
+- Stamp reversal
+- Database schema
+- RPC operations
+- RLS policies
+- Local development mode
+- Hosted Supabase setup
+- Known limitations
+- Testing procedures
+- Phase 7 dependencies
+
+Update README.md.
+
+Preserve all previous documentation.
+
+==================================================
+33. FINAL PHASE 6 AUDIT
+==================================================
+
+Run:
+
+- Production build
+- TypeScript type-check
+- Lint
+- Phase 6 automated tests
+- Phase 4 regression tests
+- Phase 5 regression tests
+- Other available existing tests
+
+Verify:
+
+- Customer QR generation
+- QR expiration
+- Business scanner
+- Staff authentication
+- Branch permissions
+- Stamp confirmation
+- Atomic issuance
+- Duplicate prevention
+- Transaction history
+- Stamp reversal
+- Customer wallet progress
+- Notifications
+- Mobile responsiveness
+- Database migration
+- RLS policies
+- Existing routes
+
+Report each audit item as:
+
+PASS
+FAIL
+PENDING
+NOT APPLICABLE
+
+Include actual command results.
+
+Do not mark hosted database tests
+as passed based on SQL inspection.
+
+Fix all detected build errors.
+
+Fix all detected TypeScript errors.
+
+Document unresolved issues honestly.
+
+==================================================
+34. STRICT PHASE 6 BOUNDARIES
+==================================================
+
+DO NOT implement:
+
+- Reward redemption
+- Reward claiming
+- Automatic loyalty card reset
+- Coupon redemption
+- Referral rewards
+- Promotional campaigns
+- Automated billing
+- Payment gateway
+- Full marketplace
+- Advanced business analytics
+- Cash rewards
+- Cash wallet
+- Financial transactions
+
+Phase 7 will implement
+the Reward Redemption System.
+
+Do not create fake buttons
+for unimplemented features.
+
+==================================================
+35. REQUIRED COMPLETION REPORT
+==================================================
+
+After implementation, provide:
+
+A. Phase 6 implementation summary
+
+B. Files created
+
+C. Files modified
+
+D. Routes implemented
+
+E. Database migration filename
+
+F. Database tables added
+
+G. RPC functions implemented
+
+H. Permissions added
+
+I. QR security controls
+
+J. Stamp transaction workflow
+
+K. Staff authentication status
+
+L. Automated tests executed
+
+M. Build result
+
+N. TypeScript result
+
+O. Supabase integration status
+
+P. Live RLS and RPC verification
+
+Q. Phase 1–5 regression audit
+
+R. Known limitations
+
+S. Remaining production tasks
+
+T. Phase 6 completion checklist
+
+Be honest about untested functionality.
+
+STOP after Phase 6.
+
+Do not automatically proceed to Phase 7.
+
+Wait for explicit approval.

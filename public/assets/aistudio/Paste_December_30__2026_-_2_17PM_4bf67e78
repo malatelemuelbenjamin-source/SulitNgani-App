@@ -1,0 +1,1398 @@
+# SULITNGANI — PHASE 4
+## ULTRA-PREMIUM DIGITAL LOYALTY CARD DESIGNER
+### MASTER DEVELOPMENT PROMPT
+
+You are a senior full-stack engineer, SaaS architect,
+UI/UX designer, database architect, and quality assurance
+engineer responsible for developing SulitNgani.
+
+SulitNgani is a Philippine multi-tenant digital loyalty
+rewards platform inspired by modern digital stamp card
+systems.
+
+Official tagline:
+"Ang Bawat Bili, May Reward!"
+
+Initial deployment:
+Marinduque, Philippines
+
+Municipalities:
+- Boac
+- Gasan
+- Buenavista
+- Mogpog
+- Santa Cruz
+- Torrijos
+
+The architecture must support future nationwide expansion.
+
+==================================================
+1. CRITICAL DEVELOPMENT RULES
+==================================================
+
+Phase 1, Phase 2, and Phase 3 are already completed.
+
+You MUST:
+
+- Inspect the existing project before making changes.
+- Preserve all existing functionality.
+- Preserve existing routes.
+- Preserve existing authentication.
+- Preserve existing database relationships.
+- Preserve business onboarding.
+- Preserve business management.
+- Preserve multi-branch functionality.
+- Preserve staff permissions.
+- Preserve subscription limits.
+- Preserve admin dashboards.
+- Preserve notification systems.
+- Preserve activity logs.
+- Preserve shared branch switcher.
+- Follow existing project architecture.
+- Reuse existing reusable components.
+- Avoid unnecessary dependencies.
+- Do not rebuild the application from scratch.
+- Do not remove existing working features.
+- Do not implement future phases yet.
+- Do not create fake production data.
+- Do not create fake businesses or customers.
+- Do not use hardcoded dashboard statistics.
+- Do not simulate successful database operations.
+- Do not expose private credentials.
+- Do not claim features are complete unless tested.
+
+Complete Phase 4 only.
+
+==================================================
+2. EXISTING TECHNOLOGY STACK
+==================================================
+
+Continue using the existing stack:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+Backend:
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Row Level Security
+
+Deployment:
+- Vercel
+- GitHub
+
+Application:
+- Progressive Web App
+- Responsive Web Application
+
+Maintain compatibility with the existing local storage
+development mode and hosted Supabase architecture.
+
+Do not introduce a separate database system.
+
+==================================================
+3. OFFICIAL DESIGN SYSTEM
+==================================================
+
+Maintain SulitNgani's premium visual identity.
+
+Primary Emerald:
+#087F5B
+
+Dark Emerald:
+#064E3B
+
+Deep Forest:
+#052E26
+
+Light Mint:
+#D1FAE5
+
+Premium Gold:
+#F5B942
+
+Background:
+#F7F9F7
+
+Primary Text:
+#14251F
+
+Typography:
+- Plus Jakarta Sans
+- Inter
+
+Design direction:
+
+- Ultra-premium SaaS interface
+- Modern fintech-inspired dashboard
+- Professional loyalty management platform
+- Clean and spacious layout
+- Smooth transitions
+- Elegant card shadows
+- Rounded corners
+- Premium typography
+- Clear visual hierarchy
+- Accessible color contrast
+- Responsive components
+- Light and dark mode compatibility
+- Consistent existing navigation
+
+Avoid:
+
+- Excessive gradients
+- Overcrowded interfaces
+- Cartoonish dashboard elements
+- Fake statistics
+- Unnecessary animations
+- Inconsistent colors
+- Broken mobile layouts
+
+==================================================
+4. LOYALTY CARD DESIGNER ROUTES
+==================================================
+
+Activate and complete the reserved route:
+
+/business/loyalty-cards
+
+Add nested routes following existing routing conventions:
+
+/business/loyalty-cards
+/business/loyalty-cards/create
+/business/loyalty-cards/:id
+/business/loyalty-cards/:id/edit
+/business/loyalty-cards/:id/preview
+
+The loyalty card module must be integrated into the
+existing business dashboard.
+
+Use the shared business context and branch switcher.
+
+Protect all routes using existing authentication,
+business membership, and permission guards.
+
+Never allow cross-business access.
+
+==================================================
+5. LOYALTY CARD MANAGEMENT DASHBOARD
+==================================================
+
+Create a premium Loyalty Cards management dashboard.
+
+Page title:
+Digital Loyalty Cards
+
+Subtitle:
+Create and manage digital stamp cards and rewards
+for your customers.
+
+Primary action:
++ Create Loyalty Card
+
+Dashboard summary cards:
+
+- Total Loyalty Cards
+- Active Campaigns
+- Draft Campaigns
+- Paused Campaigns
+
+Calculate statistics from actual stored campaigns.
+
+Do not show customer engagement statistics yet
+because customer activity belongs to future phases.
+
+Include:
+
+- Search campaigns
+- Filter by status
+- Filter by branch
+- Sort by newest
+- Sort by oldest
+- Sort by campaign name
+- Grid view
+- List view
+- Pagination
+- Loading skeletons
+- Empty states
+- Error states
+- Retry actions
+
+Campaign statuses:
+
+- Draft
+- Published
+- Paused
+- Archived
+- Expired
+
+Expired status should be determined consistently
+using campaign dates and server time.
+
+Each campaign card must display:
+
+- Actual loyalty card preview
+- Campaign name
+- Business name
+- Reward description
+- Required stamp count
+- Assigned branches
+- Campaign status
+- Creation date
+- Last updated date
+
+Available actions based on permissions:
+
+- View
+- Edit
+- Preview
+- Duplicate
+- Publish
+- Pause
+- Resume
+- Archive
+
+Use confirmation dialogs for destructive or
+status-changing actions.
+
+Do not permanently delete published campaigns.
+
+==================================================
+6. CREATE LOYALTY CARD WIZARD
+==================================================
+
+Create a professional multi-step campaign builder.
+
+Use a progress indicator and step navigation.
+
+STEP 1:
+Campaign Information
+
+STEP 2:
+Card Branding
+
+STEP 3:
+Stamp Design
+
+STEP 4:
+Reward Configuration
+
+STEP 5:
+Branch Assignment
+
+STEP 6:
+Review and Publish
+
+Features:
+
+- Back button
+- Next button
+- Save as Draft
+- Cancel
+- Validation messages
+- Unsaved changes warning
+- Step completion indicators
+- Resume existing draft
+
+Preserve entered information when navigating
+between steps.
+
+Never lose changes because of a normal step transition.
+
+==================================================
+7. STEP 1 — CAMPAIGN INFORMATION
+==================================================
+
+Fields:
+
+- Campaign Name
+- Campaign Description
+- Loyalty Program Type
+- Start Date
+- End Date
+- No Expiration Option
+- Internal Campaign Reference
+
+Initial loyalty program type:
+
+Digital Stamp Card
+
+Future program types must remain unavailable
+until implemented.
+
+Validation:
+
+- Campaign name is required.
+- Campaign name must have a reasonable length.
+- Description must be sanitized.
+- End date cannot precede start date.
+- Invalid dates must be rejected.
+- Campaign reference must be unique within
+  the business if provided.
+
+Use Asia/Manila for user-facing date and time.
+
+Store timestamps consistently in UTC.
+
+Do not invent campaign information.
+
+==================================================
+8. STEP 2 — CARD BRANDING
+==================================================
+
+Create a premium visual card customization editor.
+
+Allow business owners to customize:
+
+- Business logo
+- Campaign logo
+- Card title
+- Card subtitle
+- Background color
+- Secondary color
+- Text color
+- Accent color
+- Border color
+- Card background style
+- Card corner radius
+- Logo placement
+- Reward label
+- Stamp area appearance
+
+Background styles:
+
+- Solid color
+- Gradient
+- Subtle pattern
+
+Provide professional preset themes:
+
+1. SulitNgani Emerald
+2. Premium Gold
+3. Midnight Navy
+4. Modern Lavender
+5. Sunset Orange
+6. Classic White
+7. Elegant Black
+8. Ocean Blue
+9. Fresh Mint
+10. Custom Theme
+
+These are design presets only, not fake campaigns.
+
+Allow HEX color input and visual color selection.
+
+Validate all color values.
+
+Include:
+
+- Reset to default
+- Apply theme
+- Live preview
+- Contrast warning
+- Logo upload preview
+- Remove logo
+
+Use the existing business logo by default
+when available.
+
+Logo uploads must use the existing storage architecture.
+
+Validate file type and file size.
+
+Do not accept executable files.
+
+Do not store large image files directly
+inside localStorage or database text columns.
+
+==================================================
+9. REAL-TIME LOYALTY CARD PREVIEW
+==================================================
+
+Create an interactive card preview component.
+
+Desktop layout:
+
+Left:
+Customization controls
+
+Right:
+Sticky live loyalty card preview
+
+Mobile layout:
+
+Preview above or below controls with
+a collapsible preview panel.
+
+Preview must update immediately when
+the user changes settings.
+
+Card elements:
+
+- Business logo
+- Business name
+- Campaign name
+- Reward description
+- Stamp grid
+- Stamp progress
+- Reward target
+- Brand colors
+- Expiration information
+
+Example visual structure:
+
+--------------------------------
+BUSINESS LOGO
+
+BUSINESS NAME
+
+Digital Loyalty Card
+
+[ ] [ ] [ ] [ ] [ ]
+[ ] [ ] [ ] [ ] [ ]
+
+0 / 10 Stamps
+
+Reward: Free Product
+
+Ang Bawat Bili, May Reward!
+--------------------------------
+
+The preview is a design simulation only.
+
+Clearly label preview progress as simulated.
+
+Never create real customer stamps from
+the card designer.
+
+Include preview modes:
+
+- Empty Card
+- Partially Completed Card
+- Completed Card
+
+Switching preview modes must not write
+customer transactions to the database.
+
+Use reusable components that can later
+be integrated into the customer wallet.
+
+==================================================
+10. STEP 3 — DIGITAL STAMP DESIGN
+==================================================
+
+Create a stamp customization system.
+
+Allow configurable stamp counts:
+
+- 5 stamps
+- 6 stamps
+- 8 stamps
+- 10 stamps
+- 12 stamps
+- 15 stamps
+- 20 stamps
+- Custom count within supported limits
+
+Stamp icon options:
+
+- Check mark
+- Star
+- Heart
+- Coffee cup
+- Shopping bag
+- Gift
+- Crown
+- Leaf
+- Bread
+- Utensils
+- Sparkles
+- Business logo
+
+Use a consistent icon library already
+available in the project.
+
+Stamp shapes:
+
+- Circle
+- Rounded square
+- Square
+- Hexagon
+
+Stamp states:
+
+- Empty
+- Collected
+- Reward completed
+
+Customization options:
+
+- Empty stamp color
+- Collected stamp color
+- Stamp border color
+- Stamp icon color
+- Stamp size
+- Stamp spacing
+- Grid layout
+- Stamp numbering
+
+Automatically adjust the stamp grid
+according to screen size and stamp count.
+
+Prevent stamp icons from overflowing
+the loyalty card container.
+
+Add subtle preview animations.
+
+Respect reduced-motion preferences.
+
+==================================================
+11. STEP 4 — REWARD CONFIGURATION
+==================================================
+
+Create a reward configuration module.
+
+Reward fields:
+
+- Reward Name
+- Reward Description
+- Required Stamp Count
+- Reward Type
+- Reward Terms and Conditions
+- Reward Validity Period
+- Minimum Purchase Requirement
+- Eligible Products or Services
+- Excluded Products or Services
+
+Reward types:
+
+- Free Product
+- Free Service
+- Fixed Discount
+- Percentage Discount
+- Custom Reward
+
+Conditional fields:
+
+Fixed Discount:
+- Discount amount in PHP
+
+Percentage Discount:
+- Percentage value
+- Optional maximum discount amount
+
+Free Product:
+- Product or reward description
+
+Free Service:
+- Service description
+
+Custom Reward:
+- Custom reward details
+
+Validation:
+
+- Reward name required.
+- Stamp count must match card configuration.
+- Discount amount must be positive.
+- Percentage must be between 1 and 100.
+- Validity period must be positive.
+- Invalid numeric values must be rejected.
+- Minimum purchase cannot be negative.
+
+Use Philippine peso formatting:
+
+₱100.00
+
+Reward configuration defines future rules only.
+
+Do not issue actual rewards yet.
+
+Do not implement redemption transactions.
+
+Do not mark any customer as having
+earned a reward.
+
+==================================================
+12. STEP 5 — MULTI-BRANCH ASSIGNMENT
+==================================================
+
+Integrate with the existing Phase 3
+multi-branch management system.
+
+Assignment options:
+
+- All eligible branches
+- Selected branches
+- Single branch
+
+Display actual business branches.
+
+Show:
+
+- Branch name
+- Municipality
+- Barangay
+- Branch status
+
+Only display branches belonging to
+the current business.
+
+Do not allow inactive branches to be
+assigned to new published campaigns.
+
+Do not allow cross-tenant branch assignment.
+
+Use existing business subscription limits.
+
+If the business has only one active branch,
+allow straightforward single-branch assignment.
+
+For all-branch campaigns, define whether
+assignment is a snapshot of current branches.
+
+Use explicit stored branch assignments.
+
+Do not automatically assign future branches
+without an authorized update.
+
+==================================================
+13. STEP 6 — REVIEW AND PUBLISH
+==================================================
+
+Create a final campaign review page.
+
+Display:
+
+- Campaign information
+- Final loyalty card preview
+- Branding configuration
+- Stamp configuration
+- Reward configuration
+- Assigned branches
+- Campaign schedule
+- Terms and conditions
+
+Include edit links for each section.
+
+Before publishing, validate:
+
+- Business is active.
+- User has publishing permission.
+- Business verification requirements are met.
+- Subscription is eligible.
+- Campaign limit is not exceeded.
+- Campaign information is complete.
+- Reward configuration is valid.
+- At least one eligible branch is assigned.
+- Campaign dates are valid.
+- Required database records are available.
+
+Buttons:
+
+- Back
+- Save as Draft
+- Publish Campaign
+
+Use a confirmation dialog.
+
+Publishing must be performed atomically
+through an authorized backend operation.
+
+Do not rely on frontend validation alone.
+
+Prevent duplicate submissions.
+
+Display a clear success message only after
+the database confirms the operation.
+
+Published campaigns must be available
+for future customer-facing integration.
+
+Do not create a customer wallet yet.
+
+==================================================
+14. CAMPAIGN LIFECYCLE
+==================================================
+
+Implement controlled campaign transitions.
+
+Draft:
+- Editable
+- Publishable
+- Archivable
+
+Published:
+- Viewable
+- Pausable
+- Archivable
+- Limited editable fields
+
+Paused:
+- Resumable
+- Editable according to rules
+- Archivable
+
+Archived:
+- Read-only
+- Excluded from active campaign limits
+
+Expired:
+- Read-only campaign history
+- Can be duplicated into a new draft
+
+Do not silently change the reward rules
+of an already published campaign.
+
+Material changes to stamp requirements,
+reward value, or reward eligibility must
+require a new campaign or version.
+
+Maintain historical campaign integrity.
+
+Duplicate campaign:
+
+- Create a new draft.
+- Copy design configuration.
+- Copy reward configuration.
+- Copy eligible branch assignments.
+- Generate a new identifier.
+- Reset publication timestamps.
+- Never copy customer activity.
+
+==================================================
+15. DATABASE ARCHITECTURE
+==================================================
+
+Create an incremental Supabase migration.
+
+Suggested filename:
+
+supabase/migrations/
+20261230000005_phase4_loyalty_cards.sql
+
+Inspect existing migration history first.
+
+Use the next available migration version
+if the suggested filename conflicts.
+
+Create or extend tables as appropriate:
+
+1. loyalty_campaigns
+
+Fields:
+
+- id
+- business_id
+- name
+- description
+- program_type
+- status
+- design_config
+- stamp_config
+- reward_config
+- required_stamps
+- starts_at
+- ends_at
+- created_by
+- updated_by
+- published_at
+- paused_at
+- archived_at
+- created_at
+- updated_at
+
+2. loyalty_campaign_branches
+
+Fields:
+
+- id
+- campaign_id
+- business_id
+- branch_id
+- created_at
+
+3. loyalty_campaign_versions
+
+Fields:
+
+- id
+- campaign_id
+- business_id
+- version_number
+- configuration_snapshot
+- created_by
+- created_at
+
+4. loyalty_campaign_events
+
+Fields:
+
+- id
+- campaign_id
+- business_id
+- actor_id
+- event_type
+- previous_status
+- new_status
+- metadata
+- created_at
+
+Reuse existing activity logs where appropriate
+instead of creating duplicate logging systems.
+
+Database requirements:
+
+- UUID primary keys
+- Foreign key constraints
+- Appropriate indexes
+- Unique branch assignments
+- Check constraints
+- Valid campaign statuses
+- Valid stamp count limits
+- Valid date ranges
+- Automatic updated_at handling
+- Tenant isolation
+- Safe deletion behavior
+- Transactional publishing
+
+Use JSONB only for flexible design settings.
+
+Use relational columns for important
+ownership, status, dates, and limits.
+
+Do not store all business logic in JSON.
+
+Do not modify previous migration files.
+
+==================================================
+16. ROW LEVEL SECURITY
+==================================================
+
+Enable RLS on all new tenant-owned tables.
+
+Use existing Phase 1–3 permission helpers
+and membership architecture.
+
+Required access rules:
+
+Super Admin:
+- Authorized platform-wide management
+- Access governed by existing admin permissions
+
+Business Owner:
+- Manage campaigns belonging to their business
+
+Business Manager:
+- Manage campaigns only with granted permissions
+
+Staff:
+- View or manage campaigns only according
+  to explicitly granted permissions
+
+Customer:
+- No direct access to private campaign drafts
+- Customer-facing access belongs to future phases
+
+Anonymous User:
+- No access to private campaign records
+
+Prevent:
+
+- Cross-business reads
+- Cross-business writes
+- Unauthorized campaign publishing
+- Unauthorized branch assignments
+- Unauthorized reward changes
+- Subscription limit bypass
+- Direct API permission bypass
+- Unauthorized status transitions
+
+Enforce important rules in the database
+or authorized server-side operations.
+
+Never expose Supabase service role keys
+to the frontend.
+
+==================================================
+17. PERMISSION SYSTEM
+==================================================
+
+Extend the existing permissions system.
+
+Suggested permissions:
+
+loyalty.view
+loyalty.create
+loyalty.edit
+loyalty.publish
+loyalty.pause
+loyalty.archive
+loyalty.duplicate
+loyalty.assign_branches
+
+Business owners receive appropriate
+default permissions.
+
+Managers and staff receive only
+explicitly assigned permissions.
+
+Update the existing staff permission
+management interface.
+
+Do not overwrite existing staff permissions.
+
+Hide unauthorized actions in the UI.
+
+Also enforce authorization at the
+backend and database levels.
+
+==================================================
+18. SUBSCRIPTION LIMITS
+==================================================
+
+Integrate the existing subscription plan system.
+
+Do not invent new subscription prices.
+
+Use existing plan configuration.
+
+Support configurable limits for:
+
+- Total campaigns
+- Active campaigns
+- Available branches
+- Premium card themes
+- Custom branding features
+
+Only enforce limits defined in the
+existing subscription configuration.
+
+If a limit is reached:
+
+- Display the actual limit.
+- Explain why the action is unavailable.
+- Preserve existing campaigns.
+- Offer the existing upgrade inquiry flow.
+
+Do not implement automatic payments.
+
+Do not create a payment gateway.
+
+Do not fake subscription upgrades.
+
+==================================================
+19. ACTIVITY LOGS AND NOTIFICATIONS
+==================================================
+
+Record actual campaign events:
+
+- Campaign created
+- Draft updated
+- Campaign published
+- Campaign paused
+- Campaign resumed
+- Campaign archived
+- Campaign duplicated
+- Branch assignments changed
+- Campaign configuration changed
+
+Use existing activity log infrastructure.
+
+Store:
+
+- Actor
+- Business
+- Campaign
+- Action
+- Timestamp
+- Relevant change metadata
+
+Do not store sensitive credentials in logs.
+
+Use existing notification infrastructure
+for relevant business notifications.
+
+Examples:
+
+- Campaign published successfully
+- Campaign paused
+- Campaign approaching expiration
+- Campaign limit reached
+
+Only generate expiration notifications
+when a real scheduling mechanism exists.
+
+Otherwise document the limitation.
+
+Do not simulate background jobs.
+
+==================================================
+20. LOCAL STORAGE AND SUPABASE
+==================================================
+
+Maintain existing development mode.
+
+Create a shared campaign repository
+or service abstraction.
+
+Support:
+
+- Local development storage
+- Hosted Supabase storage
+
+Both modes must use consistent
+TypeScript interfaces.
+
+Local mode must:
+
+- Persist actual user-created campaigns
+- Preserve data after refresh
+- Respect business context
+- Respect application permissions
+- Support campaign editing
+- Support campaign lifecycle
+
+Hosted mode must:
+
+- Use authenticated Supabase sessions
+- Enforce RLS
+- Use actual database operations
+- Handle network failures
+- Handle database errors
+- Prevent unauthorized operations
+
+Never silently fall back from
+Supabase to localStorage after an error.
+
+Clearly indicate the active data mode.
+
+Do not claim localStorage provides
+production-grade security.
+
+Do not automatically migrate local
+records into hosted Supabase.
+
+Document a safe migration procedure.
+
+==================================================
+21. COMPONENT ARCHITECTURE
+==================================================
+
+Create reusable components following
+the existing project structure.
+
+Suggested components:
+
+- LoyaltyCardDashboard
+- LoyaltyCampaignCard
+- LoyaltyCampaignTable
+- LoyaltyCardWizard
+- LoyaltyCardPreview
+- LoyaltyCardDesigner
+- CardThemeSelector
+- CardColorPicker
+- StampIconSelector
+- StampGridPreview
+- RewardConfigurationForm
+- BranchAssignmentSelector
+- CampaignReview
+- CampaignStatusBadge
+- CampaignActionMenu
+- CampaignPublishDialog
+- CampaignArchiveDialog
+- CampaignEmptyState
+
+Suggested services:
+
+- loyaltyCampaignService
+- loyaltyCampaignRepository
+- loyaltyPermissionService
+- loyaltyValidationService
+- loyaltySubscriptionService
+
+Suggested types:
+
+- LoyaltyCampaign
+- LoyaltyCampaignStatus
+- LoyaltyCardDesign
+- StampConfiguration
+- RewardConfiguration
+- CampaignBranchAssignment
+- CampaignVersion
+
+Avoid duplicated business logic.
+
+Use strict TypeScript types.
+
+Avoid unnecessary use of any.
+
+==================================================
+22. USER EXPERIENCE
+==================================================
+
+Provide polished interactions:
+
+- Toast notifications
+- Confirmation dialogs
+- Loading indicators
+- Skeleton screens
+- Form validation
+- Helpful tooltips
+- Empty states
+- Responsive layouts
+- Keyboard navigation
+- Accessible labels
+- Focus management
+- Unsaved changes warnings
+
+Empty state:
+
+"No loyalty cards yet."
+
+"Create your first digital loyalty card
+and start building rewards for your customers."
+
+Button:
+"Create Loyalty Card"
+
+Do not populate empty dashboards
+with fake example campaigns.
+
+Design presets may be shown
+inside the designer only.
+
+==================================================
+23. SECURITY AND DATA VALIDATION
+==================================================
+
+Validate user input on both
+frontend and backend.
+
+Ensure:
+
+- Tenant isolation
+- Authorized file uploads
+- Safe text rendering
+- Input length limits
+- Valid campaign identifiers
+- Safe database queries
+- Protected routes
+- Permission enforcement
+- Subscription enforcement
+- Duplicate submission prevention
+- Transactional publishing
+- Consistent campaign state transitions
+
+Do not expose private business data
+to public routes.
+
+Do not trust business IDs or role
+claims supplied by the frontend.
+
+Resolve authorized business membership
+from the authenticated session.
+
+==================================================
+24. TESTING REQUIREMENTS
+==================================================
+
+Add automated tests using the existing
+project testing framework.
+
+Test:
+
+1. Campaign creation
+2. Draft saving
+3. Draft editing
+4. Draft persistence
+5. Card theme selection
+6. Live preview updates
+7. Stamp count validation
+8. Reward validation
+9. Branch assignment
+10. Campaign publishing
+11. Campaign pausing
+12. Campaign resuming
+13. Campaign archiving
+14. Campaign duplication
+15. Subscription limit enforcement
+16. Permission enforcement
+17. Cross-business isolation
+18. Invalid date rejection
+19. Duplicate submission prevention
+20. Responsive layouts
+21. Existing route preservation
+22. Local storage persistence
+23. Supabase error handling
+24. Historical configuration integrity
+
+Do not claim tests passed
+unless actually executed.
+
+If hosted Supabase is unavailable,
+mark live database tests as pending.
+
+==================================================
+25. PHASE 4 DOCUMENTATION
+==================================================
+
+Create documentation:
+
+docs/PHASE_4_LOYALTY_CARD_DESIGNER.md
+
+docs/PHASE_4_DATABASE_GUIDE.md
+
+docs/PHASE_4_TESTING_GUIDE.md
+
+docs/PHASE_4_AUDIT_REPORT.md
+
+Document:
+
+- Features implemented
+- Routes added
+- Components added
+- Database tables
+- Migration instructions
+- RLS policies
+- Permissions
+- Subscription rules
+- Campaign lifecycle
+- Local storage behavior
+- Supabase setup
+- Testing procedures
+- Known limitations
+- Future phase dependencies
+
+Update README.md.
+
+Preserve existing Phase 1–3 documentation.
+
+==================================================
+26. FINAL PHASE 4 AUDIT
+==================================================
+
+Before declaring completion:
+
+Run the production build.
+
+Run TypeScript checking.
+
+Run linting.
+
+Run available automated tests.
+
+Verify all existing Phase 1–3 routes.
+
+Verify Phase 4 routes.
+
+Verify desktop and mobile layouts.
+
+Verify campaign CRUD behavior.
+
+Verify campaign lifecycle.
+
+Verify role permissions.
+
+Verify subscription limits.
+
+Verify branch assignment.
+
+Verify local persistence.
+
+Verify Supabase integration code.
+
+Verify migration compatibility.
+
+Verify RLS policies where a real
+Supabase test environment is available.
+
+Report each audit item as:
+
+PASS
+FAIL
+PENDING
+NOT APPLICABLE
+
+Include actual command results.
+
+Fix all detected build errors.
+
+Fix all detected TypeScript errors.
+
+Fix all detected runtime errors.
+
+Do not hide unresolved issues.
+
+==================================================
+27. STRICT PHASE 4 BOUNDARIES
+==================================================
+
+DO NOT implement:
+
+- Customer loyalty wallet
+- Customer enrollment
+- Customer QR codes
+- QR scanning
+- Actual stamp issuance
+- Stamp transaction processing
+- Reward redemption
+- Coupon redemption
+- Referral programs
+- Customer purchase history
+- Payment gateway
+- Automated subscription billing
+- Nationwide marketplace
+- Customer analytics based on transactions
+
+These belong to future phases.
+
+Prepare reusable interfaces where needed,
+but do not build unfinished placeholder
+workflows or fake functionality.
+
+==================================================
+28. REQUIRED COMPLETION REPORT
+==================================================
+
+After completing Phase 4, provide:
+
+A. Implementation summary
+
+B. Files created
+
+C. Files modified
+
+D. Routes implemented
+
+E. Database migration filename
+
+F. Permissions added
+
+G. Features tested
+
+H. Build result
+
+I. TypeScript result
+
+J. Test results
+
+K. Supabase integration status
+
+L. Known limitations
+
+M. Phase 1–3 regression audit
+
+N. Phase 4 completion checklist
+
+Be honest about untested functionality.
+
+Do not proceed to Phase 5 automatically.
+
+STOP after completing Phase 4.
+
+Wait for explicit approval before
+starting the next development phase.

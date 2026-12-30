@@ -1,0 +1,6 @@
+{
+  "name": "SulitNgani",
+  "description": "SulitNgani is a digital loyalty card platform for Filipino businesses and customers. Ang Bawat Bili, May Reward!",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
